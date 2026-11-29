@@ -1109,3 +1109,8 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - **New adb port (10.1.1.198:42485).** Floating Boulder v14 on the phone (id 1327) and v13 checked at last: both compile and run. Real frame rates (SurfaceFlinger, fullscreen, 1/16): v12 31, v13 62, v14 57 fps - the buffer split doubled it, thin film and spectral flares cost ~9%. `marble/sfps.sh` was tapping the camera button instead of Fullscreen (the toolbar has moved): now taps (286,385), overridable with `FS="x y"`.
 - **"Worked a treat thanks!"** - Dan happy with v14 on the phone.
 - **"yeah it does and it looks orsm! ok thanks heaps pack up for today please"** - 4x capture of v14 confirmed sharp with the new capture buffer cap. Packed up: everything committed and pushed, phone left in Enki debug on v14.
+
+## 2026-11-30
+
+- **Play microphone foreground-service declaration (started 2026-11-29): "can you guide me".** Walked Dan through Play Console's Foreground service permissions form (App content): the three types (microphone + media projection for Record Screen, media projection for system audio, data sync for Custom Res/Seq), draft descriptions, and a Record Screen demo video. Microphone wasn't offered because 2.38.4 (102) hadn't actually been uploaded; Dan is adding it to a closed testing track now (release notes from `fastlane/.../changelogs/102.txt`). Data sync: "importing/exporting" rather than media transcoding.
+- **Store screenshots:** the closed track needed 2-8 phone screenshots; Dan uploaded his own. Play took the phone's 1440x3088 ones as they were, despite the 2:1 aspect limit I'd warned about.
