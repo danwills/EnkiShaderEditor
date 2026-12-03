@@ -1134,3 +1134,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - **"can we make sure that the latest apk is available on the landing page please?"** (Play Console process started, "apk will have to do for now".) It wasn't: the live page still offered 2.36.4 (95). Replaced it with the 2.38.4 (102) release APK (same signing certificate, checked with apksigner), updated the download page (size, date, SHA-256) and the landing card; cherry-picked onto master, deployed, and checked the live page and the downloaded APK's SHA-256.
 - **"yeah go on and do that please"** (cut a release with the changes since 102). Release 2.38.5 (103): bigger capture buffers on phones with more memory, the Record Screen leak fix, tree view newest-shader groups, Build Shader Pack newest-of-series. CHANGELOG, Play notes (en-US 103.txt), version bump; lint unchanged; signed bundle and APK in `~/dev/shaderEditor/release/enki-2.38.5-103.*` (release certificate checked); the landing page offers the 2.38.5 APK.
 - **"can you format some release notes so I can paste please" / "nice! uploaded now"** - gave Play-ready notes (`<en-US>` tags, plain bullets); Dan uploaded 2.38.5 (103) to Play.
+
+## 2026-12-04
+
+- **"solid! wrap up for today now please"** - wrapped up: all committed and pushed, notes saved, nothing running. Open: Play review of 2.38.5 (and the mic declaration), Boulder Field next steps (closer passes), 12 "Field bench" shaders to delete in the app.
