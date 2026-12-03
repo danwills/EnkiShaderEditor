@@ -43,6 +43,7 @@ import enk.danwills.android.enkishadereditor.database.Database;
 import enk.danwills.android.enkishadereditor.io.ShaderPackWriter;
 import enk.danwills.android.enkishadereditor.opengl.ShaderSourcePreparer;
 import enk.danwills.android.enkishadereditor.pack.PackShow;
+import enk.danwills.android.enkishadereditor.shaderorg.ShaderSeries;
 import enk.danwills.android.enkishadereditor.shaderorg.ShaderSimilarity;
 
 // Build Shader Pack: pick shaders (a filterable checklist, optionally
@@ -94,11 +95,37 @@ public final class ShaderPackBuilderDialog {
 		open(activity, preselected, suggestedTitle, picker, null);
 	}
 
-	// From the menu: the open shader (if any) starts ticked, along with
-	// the last save's.
+	// From the menu: if the open shader is in the last save, that pack
+	// comes back with it; otherwise a new pack is started from the open
+	// shader alone, named after it without its version number ("Floating
+	// Land v24" -> "Floating Land").
 	public static void show(@NonNull Activity activity, long openShaderId,
 			@Nullable Host picker) {
-		open(activity, openShaderId > 0 ? List.of(openShaderId) : List.of(), null, picker, null);
+		if (openShaderId <= 0 || activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+				.getStringSet(KEY_SHADERS, Set.of()).contains(String.valueOf(openShaderId))) {
+			open(activity, openShaderId > 0 ? List.of(openShaderId) : List.of(), null,
+					picker, null);
+			return;
+		}
+		open(activity, List.of(openShaderId), OPEN_SHADER_TITLE, picker, null);
+	}
+
+	// open()'s suggestedTitle for the open shader's own name, looked up
+	// with the rest.
+	private static final String OPEN_SHADER_TITLE = "\u0000open";
+
+	@NonNull
+	private static String seriesTitle(@NonNull DataRecords.ShaderInfo shader) {
+		String title = shader.getTitle();
+		if (title == null) {
+			return "";
+		}
+		int separator = title.indexOf(DataRecords.ShaderInfo.PACK_NAME_SEPARATOR);
+		if (shader.isFromPack() && separator >= 0) {
+			title = title.substring(separator + DataRecords.ShaderInfo.PACK_NAME_SEPARATOR.length());
+		}
+		String series = title.replaceFirst("[\\s_-]*[vV]?[0-9]+$", "").trim();
+		return series.isEmpty() ? title : series;
 	}
 
 	// Edit Pack: an installed pack's details, settings and shaders filled
@@ -130,6 +157,16 @@ public final class ShaderPackBuilderDialog {
 			}
 			Preset editing = preset;
 			List<DataRecords.ShaderInfo> shaders = dataSource.shader.getShaders(false);
+			String title = suggestedTitle;
+			if (OPEN_SHADER_TITLE.equals(title)) {
+				title = null;
+				for (var shader : shaders) {
+					if (preselected.contains(shader.id())) {
+						title = seriesTitle(shader);
+					}
+				}
+			}
+			String suggested = title;
 			var soundtracks = soundtrackChoices(activity, dataSource, shaders);
 			if (picker != null) {
 				soundtracks.add(new Soundtrack(activity.getString(R.string.pack_show_choose_module),
@@ -138,7 +175,7 @@ public final class ShaderPackBuilderDialog {
 			activity.runOnUiThread(() -> {
 				if (!activity.isFinishing() && !activity.isDestroyed()) {
 					showDialog(activity, shaders, new LinkedHashSet<>(preselected),
-							suggestedTitle, soundtracks, picker, editing, installedVersions);
+							suggested, soundtracks, picker, editing, installedVersions);
 				}
 			});
 		}).start();
@@ -216,6 +253,7 @@ public final class ShaderPackBuilderDialog {
 		EditText descriptionView = view.findViewById(R.id.pack_description);
 		EditText filterView = view.findViewById(R.id.pack_filter);
 		CheckBox similarBox = view.findViewById(R.id.pack_similar);
+		CheckBox newestBox = view.findViewById(R.id.pack_newest_only);
 		TextView thresholdLabel = view.findViewById(R.id.pack_similar_threshold_label);
 		SeekBar thresholdBar = view.findViewById(R.id.pack_similar_threshold);
 		ListView listView = view.findViewById(R.id.pack_shaders);
@@ -392,6 +430,10 @@ public final class ShaderPackBuilderDialog {
 		});
 		filterView.addTextChangedListener(new SimpleWatcher(() ->
 				adapter.setFilter(filterView.getText().toString())));
+		// Newest of each series only: one shader per run of versions, as
+		// the sidebar's tree groups them - see ShaderSeries.
+		newestBox.setOnCheckedChangeListener((box, isChecked) ->
+				adapter.setNewestOnly(isChecked ? ShaderSeries.newestOfEach(shaders) : null));
 
 		// Similar to ticked: the shaders like any ticked one, best first,
 		// scored when it's turned on or the threshold moves - not on every
@@ -643,6 +685,14 @@ public final class ShaderPackBuilderDialog {
 		@Nullable
 		private Map<Long, Double> scores;
 		private double threshold;
+		// Newest of each series only (see showDialog()), or null for off.
+		@Nullable
+		private Set<Long> newestOnly;
+
+		void setNewestOnly(@Nullable Set<Long> ids) {
+			newestOnly = ids;
+			refresh();
+		}
 
 		void setFilter(@NonNull String filter) {
 			this.filter = filter.trim().toLowerCase(Locale.ROOT);
@@ -664,6 +714,10 @@ public final class ShaderPackBuilderDialog {
 				}
 				if (scores != null && !checked.contains(shader.id()) &&
 						score(shader) < threshold) {
+					continue;
+				}
+				if (newestOnly != null && !checked.contains(shader.id()) &&
+						!newestOnly.contains(shader.id())) {
 					continue;
 				}
 				matching.add(shader);

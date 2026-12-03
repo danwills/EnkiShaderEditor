@@ -1,5 +1,11 @@
 # Change Log
 
+## 2.38.5
+* High-res captures of buffer shaders get bigger buffers on phones with more memory, so 4x captures stay sharp
+* Fix a stopped screen recording staying in memory
+* Tapping a group in the tree view opens its newest shader; newest first mixes shader pack entries in
+* Build Shader Pack takes only the newest of each series (Name v1, v2... ), and from the menu starts from the open shader
+
 ## 2.38.4
 * Add Record Screen (Android 10+): tutorial screen recordings with the app's sound and a voice-over from the microphone, the sound ducking under the voice, a clearer-voice option and the voice on its own track too; volume-down stops it
 * Fix big captures resetting the GPU, which saved a black image and could close the app

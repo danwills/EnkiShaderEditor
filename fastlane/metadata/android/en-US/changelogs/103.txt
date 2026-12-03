@@ -1,0 +1,4 @@
+* Sharper 4x captures of buffer shaders on phones with more memory
+* Fix a stopped screen recording staying in memory
+* Tree view: a group opens its newest shader; newest first mixes pack entries in
+* Build Shader Pack: newest of each series only, starting from the open shader
