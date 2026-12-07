@@ -1138,3 +1138,4 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 ## 2026-12-04
 
 - **"solid! wrap up for today now please"** - wrapped up: all committed and pushed, notes saved, nothing running. Open: Play review of 2.38.5 (and the mic declaration), Boulder Field next steps (closer passes), 12 "Field bench" shaders to delete in the app.
+- **"I am planning to spin off the UltraRestArea into a special build of UltraIterator... I'll still use all the packaging stuff we've built though, and I might need some assistance with making some good shader-bundles soon."** Noted the plan; summarised what the URA flavour and the pack tooling are, for the move.
