@@ -1159,3 +1159,8 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   balls pull each other's velocity together (VISCOSITY), speeds ease off towards MAX_SPEED; the lower
   half heats gently with a fast BOTTOM_HEAT zone, the upper half cools (more at the top); hot balls
   glow brighter and warmer. Sent as files; ~8.5 ms/frame on the desktop.
+- "biggest blobs much bigger (5x?)... sqr(rand)... viscosity up heaps... gently attract in an annulus,
+  repel when too close": Lava Metaballs v6 - 16 balls, radius 0.025 + 0.095*rand^2 (5x would cover
+  the screen); forces and viscosity weighted by mass (r^2); repel inside SPACING 1.1 radii-sum, gentle
+  pull out to ATTRACT_REACH 1.8 (ATTRACT 0.02: 0.05+ glued everything into one lump); VISCOSITY 5
+  between overlapping balls (VISC_REACH 1.15, weight capped). Sent as files.
