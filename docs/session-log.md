@@ -1149,3 +1149,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - "Hmm yeah the glow all gets cut off now" (on v2): Lava Metaballs v3 - outside the surface the
   metaball field now fades out as a glow hugging the blobs (EDGE_GLOW 0.45, EDGE_POW 1.0), with
   the 1/r haze's FLOOR lowered to 1.2. Sent as files; ~8 ms/frame on the desktop.
+- "I really don't want this double-existence for each ball.. an isosurface a bit tighter... solid
+  inside with a 1/r glow": Lava Metaballs v4 - one inverse-square field (eased out at 8 radii):
+  solid colour inside its surface (a lone ball's at 0.85 r, TIGHT), and outside the field's square
+  root as a 1/r glow from the surface (GLOW 0.45). Sent as files.
