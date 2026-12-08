@@ -1164,3 +1164,11 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   the screen); forces and viscosity weighted by mass (r^2); repel inside SPACING 1.1 radii-sum, gentle
   pull out to ATTRACT_REACH 1.8 (ATTRACT 0.02: 0.05+ glued everything into one lump); VISCOSITY 5
   between overlapping balls (VISC_REACH 1.15, weight capped). Sent as files.
+- "dragged blobs to have more effect on their neighbours, swirling where pushed fast too maybe we
+  could add a low-res Schrodinger's smoke fluid to drive the blob motion?": Lava Metaballs v7 -
+  ISF (Chern et al. 2016) on a 32x64 grid in Buffer B (symplectic substeps, Neumann walls), C/D
+  ping-pong Jacobi for the pressure, ///steps:16 (balls move on step 0, 6 fluid steps, 16 Jacobi
+  iterations, gauge on the last). Prototyped in numpy first (metaballs/isf/proto.py): only a hard
+  phase pin on a fast-moving ball sheds vortices (gradient/weak forcing is projected away), so held
+  and flung balls stir it and the fluid pushes every ball along. Ball state moved to a ///scale:0.1
+  Buffer A (render size from touch/mouse). Sent as files; phone speed untested.
