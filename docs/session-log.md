@@ -1153,3 +1153,9 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   inside with a 1/r glow": Lava Metaballs v4 - one inverse-square field (eased out at 8 radii):
   solid colour inside its surface (a lone ball's at 0.85 r, TIGHT), and outside the field's square
   root as a 1/r glow from the surface (GLOW 0.45). Sent as files.
+- "Pearler! ... more blobs.. slight repulsion if they get too close.. more 'viscosity'... heat-up-and-
+  rise... slight glow indication... any blob in the lower half heating, really low heating much faster
+  (but all smooth!)": Lava Metaballs v5 - 20 balls, a firmer push when closer than 0.8 radii, nearby
+  balls pull each other's velocity together (VISCOSITY), speeds ease off towards MAX_SPEED; the lower
+  half heats gently with a fast BOTTOM_HEAT zone, the upper half cools (more at the top); hot balls
+  glow brighter and warmer. Sent as files; ~8.5 ms/frame on the desktop.
