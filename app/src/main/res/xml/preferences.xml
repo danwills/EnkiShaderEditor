@@ -198,7 +198,7 @@
 			android:title="@string/sensor_delay"
 			android:entries="@array/sensor_delay_names"
 			android:entryValues="@array/sensor_delay_values"
-			android:defaultValue="Normal"/>
+			android:defaultValue="Game"/>
 		<androidx.preference.SwitchPreferenceCompat
 			android:key="use_own_sound_audio"
 			android:title="@string/use_own_sound_audio"

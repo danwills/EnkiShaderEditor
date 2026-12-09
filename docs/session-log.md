@@ -1214,3 +1214,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   the real STK33915 sensor needs Samsung's private permission. During Dan's test the palm sensor only ever gave
   5.00, and it changed only when the phone app was listening (a call), so apps can't see a hand over it. The
   sample's comment now says some phones (recent Galaxies) do this.
+- **Sensors at 50 a second.** Dan: Rotation Vector looked low-fps - the sensor rate? Yes: Sensor Delay defaulted
+  to Normal (Android's 200 ms, 5 readings a second; seen as samplingPeriod=200000us in dumpsys). The default is
+  now Game (50 a second), and a one-time migration moves settings still at Normal to Game (Dan's moved;
+  installed).
