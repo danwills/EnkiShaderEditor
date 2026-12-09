@@ -1201,3 +1201,10 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   magnetic field, light, pressure, proximity; orientation is derived from gravity and the magnetic field), plus the
   microphone, which upstream had too. The chip now says "9 sensors and the microphone", and a new "What a shader
   can read" list under What Enki adds gives every input with its uniforms, tagging the ones Enki added.
+- **A sample for every sensor.** Dan: check there's a sample for all sensors; then "please go ahead and I'll test
+  them". Only gravity and orientation had one. Added nine samples, each with its live reading printed in the
+  built-in font: Light Meter (`light`), Barometer (`pressure`, a thin hand once round per hPa), Proximity,
+  Gyroscope, Shake (`linear`), Compass (`magnetic`), Rotation Vector (a world-fixed cube), Microphone Level
+  (`micAmplitude` in dB) and Audio Spectrum (`audioSpectrum`). Rendered headless with fake readings to check, and
+  for their thumbnails; strings in all five languages; lint 49. Generated from ~/dev/shaderEditor/samples-work
+  (bodies/ + readout.glsl, build.py).

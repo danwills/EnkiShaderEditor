@@ -607,6 +607,24 @@
 	<string name="sample_texture_rationale">演示如何渲染纹理图像</string>
 	<string name="sample_touch_name">触碰反馈</string>
 	<string name="sample_touch_rationale">演示如何处理触摸屏输入</string>
+	<string name="sample_gyroscope_name">陀螺仪</string>
+	<string name="sample_gyroscope_rationale">gyroscope 变量：随手机一起转动的向量。转动手机，看圆点绕着球移动。</string>
+	<string name="sample_light_name">照度计</string>
+	<string name="sample_light_rationale">light 变量：以勒克斯为单位的光照强度。遮住前置摄像头旁的传感器，或把手机靠近灯。</string>
+	<string name="sample_linear_name">摇一摇</string>
+	<string name="sample_linear_rationale">linear 变量：去掉重力后的加速度。快速移动或摇晃手机。</string>
+	<string name="sample_magnetic_name">指南针</string>
+	<string name="sample_magnetic_rationale">magnetic 变量：以微特斯拉为单位的磁场。把手机平放，N 会指向磁北。</string>
+	<string name="sample_mic_name">麦克风音量</string>
+	<string name="sample_mic_rationale">micAmplitude 变量：麦克风听到的音量，以分贝表显示。</string>
+	<string name="sample_pressure_name">气压计</string>
+	<string name="sample_pressure_rationale">pressure 变量：以百帕为单位的气压。细针每百帕转一圈，约相当于 8 米高度。</string>
+	<string name="sample_proximity_name">距离感应</string>
+	<string name="sample_proximity_rationale">proximity 变量：物体离屏幕顶部传感器有多近。用手在上方挥一挥。</string>
+	<string name="sample_rotation_vector_name">旋转向量</string>
+	<string name="sample_rotation_vector_rationale">rotationVector 变量：手机在空间中的朝向。转动手机，从各个方向观察固定不动的立方体。</string>
+	<string name="sample_spectrum_name">音频频谱</string>
+	<string name="sample_spectrum_rationale">audioSpectrum 纹理：麦克风或手机正在播放的声音的频谱和波形。</string>
 
 	<string name="default_shader">默认模板</string>
 
