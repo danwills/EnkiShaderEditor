@@ -1218,3 +1218,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   to Normal (Android's 200 ms, 5 readings a second; seen as samplingPeriod=200000us in dumpsys). The default is
   now Game (50 a second), and a one-time migration moves settings still at Normal to Game (Dan's moved;
   installed).
+- **URA has moved (note from the UltraIterator session, at Dan's request).** Ultra Rest Area is now planned as a
+  branded build of UltraIterator with simpler controls plus Enki packs, priced per pack (decided 2026-12-07).
+  Marked docs/ultra-rest-area.md superseded with the new plan; CLAUDE.md still describes the flavour, left for
+  Dan.
