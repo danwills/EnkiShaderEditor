@@ -1222,3 +1222,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   branded build of UltraIterator with simpler controls plus Enki packs, priced per pack (decided 2026-12-07).
   Marked docs/ultra-rest-area.md superseded with the new plan; CLAUDE.md still describes the flavour, left for
   Dan.
+- **Release 2.38.6 and back to master.** Dan: time to merge this branch, then work on main until a change is big
+  enough for a branch (remind him). Released 2.38.6 (104): the sensor samples, 50-a-second sensors and the typo fix;
+  bundle and APK in ~/dev/shaderEditor/release, the site offers the new APK; squashed UltraRestArea to master
+  with the new landing page.
