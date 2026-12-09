@@ -1190,3 +1190,9 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - **"Costly", not "slow".** Dan: instead of "shaders that are slow", say "that are costly", so it's clear the work
   is worth it. Changed in the What Enki adds intro.
 - **"Expensive shaders stay smooth".** Dan, likewise for the first feature's title (was "Slow shaders stay smooth").
+- **No overselling.** Dan: "Expensive shaders stay smooth" sounds like a speed-up, when it only keeps the UI from
+  being swamped; rephrase, and check everything for hype. Now "Expensive shaders don't lock up the phone" (same
+  speed, the phone stays responsive). Also toned down the hero ("keeps up when shaders get big" and "thousands of
+  steps" are gone), captures (8x screen or 8K presets, can take a while), Adjust Defines (number, vector and colour
+  defines only), state through resolution changes (pixel-row state only), hotkeys, two showcase lines and the
+  meta and download-page descriptions.

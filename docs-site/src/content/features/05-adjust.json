@@ -2,5 +2,5 @@
   "order": 5,
   "icon": "sliders-horizontal",
   "title": "Adjust Defines",
-  "desc": "Every #define becomes a slider, a vector field or a colour picker, live while the shader runs."
+  "desc": "Number, vector and colour #defines get sliders, fields and a colour picker, and changes show live while the shader runs."
 }

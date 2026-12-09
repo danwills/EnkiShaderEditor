@@ -1,7 +1,7 @@
 {
   "order": 1,
   "name": "Floating Boulder",
-  "desc": "A mossy boulder hanging over the clouds, with glints off its wet facets and a spectral lens flare. Drag to turn it.",
+  "desc": "A mossy boulder hanging over the clouds, with thin-film glints on its facets and a spectral lens flare. Drag to turn it.",
   "tags": [
     "touch",
     "buffers"

@@ -1,7 +1,7 @@
 {
   "order": 8,
   "name": "Boulder Field",
-  "desc": "Flying through hundreds of boulders on three nested grids.",
+  "desc": "Flying through drifting boulders laid out on three nested grids.",
   "tags": [
     "touch"
   ],

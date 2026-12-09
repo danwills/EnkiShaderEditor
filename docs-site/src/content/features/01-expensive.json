@@ -1,6 +1,6 @@
 {
   "order": 1,
   "icon": "zap",
-  "title": "Expensive shaders stay smooth",
-  "desc": "A shader running at one frame a second no longer freezes the phone. Its frames are drawn in bands between screen refreshes, and Enki switches into and out of that by itself."
+  "title": "Expensive shaders don't lock up the phone",
+  "desc": "A shader that takes a second a frame still takes a second a frame, but it no longer freezes everything else while it draws. Its frames are drawn in bands between screen refreshes, so the editor, the buttons and other apps stay responsive. Enki switches into and out of this by itself."
 }
