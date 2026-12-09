@@ -1182,3 +1182,8 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   Enki adds in place of the upstream feature tour (gallery of Markus-era screenshots dropped); restyled
   examples, FAQ and download; an og-image. On UltraRestArea only, served on the LAN for him to look at; he also
   wants clips of code scrolling past in the editor (needs the phone).
+- **Code scrolling clips.** Dan: "Let's also make some gifs of code scrolling past in the editor." Once he was on
+  the LAN, recorded the editor scrolling over Neon Relics v8 and Lava Metaballs v7 on the phone (screenrecord +
+  slow swipes; Marble Gauntlet and Outback were too blocky at their 1/16 quality). Lava Metaballs v7 is now on
+  the phone (1350): 25-37 fps at 1/4 with the editor open. The clips sit beside "Built for big shaders" as
+  WebM; the GIFs went to Dan as files. The README's three Markus-era screenshots are replaced by new stills.

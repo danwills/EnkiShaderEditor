@@ -1,6 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
+const base = import.meta.env.BASE_URL;
+
+// Code scrolling past in the editor, the shader running behind it (screen recordings from a phone).
+const codeClips = [
+	{ name: 'Neon Relics', slug: 'neon-relics' },
+	{ name: 'Lava Metaballs', slug: 'lava' },
+];
 
 const features = (await getCollection('features'))
 	.map(entry => entry.data)
@@ -23,12 +30,27 @@ const inherited = [
 
 <section class="section features" id="features">
 	<div class="container">
-		<span class="section-label">What Enki adds</span>
-		<h2 class="section-title">Built for big shaders</h2>
-		<p class="section-desc">
-			Enki started from Markus Fisch's ShaderEditor and grew towards shaders that are slow,
-			stateful, many-passed or noisy, and towards getting what they make off the phone.
-		</p>
+		<div class="features-intro">
+			<div>
+				<span class="section-label">What Enki adds</span>
+				<h2 class="section-title">Built for big shaders</h2>
+				<p class="section-desc">
+					Enki started from Markus Fisch's ShaderEditor and grew towards shaders that are slow,
+					stateful, many-passed or noisy, and towards getting what they make off the phone.
+				</p>
+				<p class="section-desc features-code-note">
+					The code sits over the running shader, so every change shows up behind it as you type.
+				</p>
+			</div>
+			<div class="code-clips">
+				{codeClips.map(c => (
+					<figure class="code-clip">
+						<video muted loop playsinline preload="none" poster={`${base}media/code-${c.slug}.webp`} data-src={`${base}media/code-${c.slug}.webm`} aria-label={`Scrolling through ${c.name}'s code in the editor, the shader running behind it`}></video>
+						<figcaption>{c.name} in the editor</figcaption>
+					</figure>
+				))}
+			</div>
+		</div>
 
 		<div class="feature-grid">
 			{features.map(f => (
@@ -49,7 +71,78 @@ const inherited = [
 	</div>
 </section>
 
+<script>
+	// The editor clips play only while on screen, and not for reduced motion.
+	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const videos = document.querySelectorAll<HTMLVideoElement>('.code-clip video');
+	if (!still && 'IntersectionObserver' in window) {
+		const io = new IntersectionObserver(entries => {
+			for (const e of entries) {
+				const v = e.target as HTMLVideoElement;
+				if (e.isIntersecting) {
+					if (!v.src) v.src = v.dataset.src ?? '';
+					v.play().catch(() => {});
+				} else {
+					v.pause();
+				}
+			}
+		}, { threshold: 0.25 });
+		videos.forEach(v => io.observe(v));
+	}
+</script>
+
 <style>
+	.features-intro {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 3rem;
+		align-items: center;
+	}
+
+	.features-code-note {
+		margin-top: 1rem;
+	}
+
+	.code-clips {
+		display: flex;
+		gap: 1rem;
+	}
+
+	.code-clip {
+		margin: 0;
+		width: 220px;
+	}
+
+	.code-clip video {
+		display: block;
+		width: 100%;
+		aspect-ratio: 432 / 854;
+		object-fit: cover;
+		border-radius: var(--radius-lg);
+		background: var(--bg-card);
+		box-shadow: 0 0 0 1px var(--line), 0 20px 50px rgba(0, 0, 0, 0.45);
+	}
+
+	.code-clip figcaption {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		color: var(--text-muted);
+		margin-top: 0.6rem;
+		text-align: center;
+	}
+
+	@media (max-width: 900px) {
+		.features-intro {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.code-clip {
+			width: auto;
+			flex: 1;
+		}
+	}
+
 	.features {
 		background: var(--bg-surface);
 		border-top: 1px solid var(--line);
