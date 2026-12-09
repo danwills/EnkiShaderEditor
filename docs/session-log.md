@@ -1187,3 +1187,5 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   slow swipes; Marble Gauntlet and Outback were too blocky at their 1/16 quality). Lava Metaballs v7 is now on
   the phone (1350): 25-37 fps at 1/4 with the editor open. The clips sit beside "Built for big shaders" as
   WebM; the GIFs went to Dan as files. The README's three Markus-era screenshots are replaced by new stills.
+- **"Costly", not "slow".** Dan: instead of "shaders that are slow", say "that are costly", so it's clear the work
+  is worth it. Changed in the What Enki adds intro.
