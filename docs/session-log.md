@@ -1196,3 +1196,8 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   steps" are gone), captures (8x screen or 8K presets, can take a while), Adjust Defines (number, vector and colour
   defines only), state through resolution changes (pixel-row state only), hotkeys, two showcase lines and the
   meta and download-page descriptions.
+- **Sensors counted, and listed.** Dan: count them to verify the "10 sensors", maybe count audio, and list them.
+  The app reads 9 hardware sensors (accelerometer, gravity, linear acceleration, gyroscope, rotation vector,
+  magnetic field, light, pressure, proximity; orientation is derived from gravity and the magnetic field), plus the
+  microphone, which upstream had too. The chip now says "9 sensors and the microphone", and a new "What a shader
+  can read" list under What Enki adds gives every input with its uniforms, tagging the ones Enki added.

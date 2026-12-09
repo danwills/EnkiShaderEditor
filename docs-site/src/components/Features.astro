@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
+import Inputs from './Inputs.astro';
 const base = import.meta.env.BASE_URL;
 
 // Code scrolling past in the editor, the shader running behind it (screen recordings from a phone).
@@ -18,7 +19,7 @@ const inherited = [
 	'Live preview behind the code',
 	'Error highlighting',
 	'Multi-touch',
-	'10 sensors',
+	'9 sensors and the microphone',
 	'Front and back camera',
 	'Textures and cube maps',
 	'Backbuffer feedback',
@@ -68,6 +69,8 @@ const inherited = [
 				{inherited.map(item => <li>{item}</li>)}
 			</ul>
 		</div>
+
+		<Inputs />
 	</div>
 </section>
 
