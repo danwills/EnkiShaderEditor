@@ -1,0 +1,11 @@
+{
+  "order": 10,
+  "name": "Floating Land",
+  "desc": "Grassy islands drifting in starry space, with a glass marble rolling over them.",
+  "tags": [
+    "touch",
+    "buffers"
+  ],
+  "poster": "media/made-floating-land.webp",
+  "video": "media/made-floating-land.webm"
+}

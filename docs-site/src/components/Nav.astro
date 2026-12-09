@@ -2,8 +2,8 @@
 const base = import.meta.env.BASE_URL;
 
 const links = [
+  { label: 'Made in Enki', href: '#made' },
   { label: 'Features', href: '#features' },
-  { label: 'Gallery', href: '#gallery' },
   { label: 'Examples', href: '#examples' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Download', href: '#download' },
@@ -64,10 +64,10 @@ const links = [
     left: 0;
     right: 0;
     z-index: 1000;
-    background: rgba(5, 6, 10, 0.8);
+    background: rgba(16, 13, 11, 0.8);
     backdrop-filter: blur(20px) saturate(1.4);
     -webkit-backdrop-filter: blur(20px) saturate(1.4);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--line);
   }
 
   .nav-inner {
@@ -102,8 +102,7 @@ const links = [
   }
 
   .nav-link {
-    font-family: var(--font-mono);
-    font-size: 0.775rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
     padding: 0.5rem 0.875rem;
     border-radius: var(--radius-sm);
@@ -115,7 +114,7 @@ const links = [
 
   .nav-link:hover {
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--line);
   }
 
   .nav-github {
@@ -171,10 +170,10 @@ const links = [
       left: 0;
       right: 0;
       flex-direction: column;
-      background: rgba(5, 6, 10, 0.95);
+      background: rgba(16, 13, 11, 0.96);
       backdrop-filter: blur(20px);
       padding: 1rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--line);
       gap: 0;
     }
 

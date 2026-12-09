@@ -1,0 +1,10 @@
+{
+  "order": 11,
+  "name": "Mossy Bog",
+  "desc": "Low over a bog of moss, pools and mist.",
+  "tags": [
+    "touch"
+  ],
+  "poster": "media/made-mossy-bog.webp",
+  "video": "media/made-mossy-bog.webm"
+}

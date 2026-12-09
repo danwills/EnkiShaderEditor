@@ -1172,3 +1172,13 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   phase pin on a fast-moving ball sheds vortices (gradient/weak forcing is projected away), so held
   and flung balls stir it and the fluid pushes every ball along. Ball state moved to a ///scale:0.1
   Buffer A (render size from touch/mouse). Sent as files; phone speed untested.
+
+## 2026-12-09
+
+- **Landing page of his own.** Dan: the docs site "still felt a bit too derived from Markus' one … and the main
+  screenshot isn't even one of my shaders". Redrew it: warm palette and new type (Bricolage Grotesque, IBM Plex);
+  a hero over a drifting wall of his shader clips ("Shaders you can wander around in."); a new Made in Enki
+  showcase (15 of his shaders, clips from curate, a landscape Floating Boulder render for the lead card); What
+  Enki adds in place of the upstream feature tour (gallery of Markus-era screenshots dropped); restyled
+  examples, FAQ and download; an og-image. On UltraRestArea only, served on the LAN for him to look at; he also
+  wants clips of code scrolling past in the editor (needs the phone).

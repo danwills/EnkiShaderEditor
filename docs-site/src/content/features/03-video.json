@@ -1,0 +1,6 @@
+{
+  "order": 3,
+  "icon": "play",
+  "title": "Frame sequences, MP4 and GIF",
+  "desc": "Render a run of frames at any size and turn it into a video, in the background if you like."
+}

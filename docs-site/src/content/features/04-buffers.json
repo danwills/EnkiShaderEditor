@@ -1,0 +1,6 @@
+{
+  "order": 4,
+  "icon": "layers",
+  "title": "Buffers, ShaderToy style",
+  "desc": "Offscreen buffer passes with their own sizes and formats, a Common section every pass shares, and up to 10,000 steps a frame for simulations."
+}

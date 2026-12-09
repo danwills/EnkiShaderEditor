@@ -1,0 +1,10 @@
+{
+  "order": 6,
+  "name": "Spectral Caustics",
+  "desc": "Light through rippling water, split into its colours where it focuses.",
+  "tags": [
+    "touch"
+  ],
+  "poster": "media/made-caustics.webp",
+  "video": "media/made-caustics.webm"
+}

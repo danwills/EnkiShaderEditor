@@ -1,0 +1,10 @@
+{
+  "order": 4,
+  "name": "Outback Window",
+  "desc": "The edge of an outback highway streaming past the passenger window, through a whole day into night.",
+  "tags": [
+    "touch"
+  ],
+  "poster": "media/made-outback-window.webp",
+  "video": "media/made-outback-window.webm"
+}

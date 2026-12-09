@@ -1,0 +1,176 @@
+---
+import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL;
+
+const shaders = (await getCollection('showcase'))
+	.map(entry => entry.data)
+	.sort((a, b) => a.order - b.order)
+	.map((s, i) => i === 0 && s.widePoster ? { ...s, poster: s.widePoster, video: s.wideVideo ?? s.video } : s);
+---
+
+<section class="section showcase" id="made">
+	<div class="container">
+		<span class="section-label">Made in Enki</span>
+		<h2 class="section-title">Worlds, simulations and toys</h2>
+		<p class="section-desc">
+			A few shaders from Dan's own library, each a single shader running on a phone. Most of
+			them answer to touch: drag, fling and pinch.
+		</p>
+
+		<div class="showcase-grid">
+			{shaders.map((s, i) => (
+				<figure class={`show-card ${i === 0 ? 'show-card-wide' : ''}`}>
+					<div class="show-media">
+						{s.video ? (
+							<video muted loop playsinline preload="none" poster={`${base}${s.poster}`} data-src={`${base}${s.video}`} style={s.position ? `object-position: ${s.position}` : undefined}></video>
+						) : (
+							<img src={`${base}${s.poster}`} alt={s.name} loading="lazy" style={s.position ? `object-position: ${s.position}` : undefined} />
+						)}
+					</div>
+					<figcaption>
+						<h3>{s.name}</h3>
+						<p>{s.desc}</p>
+						{s.tags.length > 0 && (
+							<ul class="show-tags">
+								{s.tags.map(t => <li>{t}</li>)}
+							</ul>
+						)}
+					</figcaption>
+				</figure>
+			))}
+		</div>
+	</div>
+</section>
+
+<script>
+	// Clips load and play only while on screen; with reduced motion they stay as stills.
+	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const videos = document.querySelectorAll<HTMLVideoElement>('.showcase video');
+	if (!still && 'IntersectionObserver' in window) {
+		const io = new IntersectionObserver(entries => {
+			for (const e of entries) {
+				const v = e.target as HTMLVideoElement;
+				if (e.isIntersecting) {
+					if (!v.src) v.src = v.dataset.src ?? '';
+					v.play().catch(() => {});
+				} else {
+					v.pause();
+				}
+			}
+		}, { threshold: 0.25 });
+		videos.forEach(v => io.observe(v));
+	}
+</script>
+
+<style>
+	.showcase-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		gap: 2.25rem 1.5rem;
+		margin-top: 3.5rem;
+	}
+
+	.show-card {
+		margin: 0;
+		min-width: 0;
+	}
+
+	.show-media {
+		aspect-ratio: 4 / 5;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		background: var(--bg-card);
+		box-shadow: 0 0 0 1px var(--line);
+		transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.35s;
+	}
+
+	.show-card:hover .show-media {
+		transform: translateY(-4px);
+		box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.45), 0 18px 40px rgba(0, 0, 0, 0.4);
+	}
+
+	.show-media video,
+	.show-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	figcaption {
+		padding: 1rem 0.25rem 0;
+	}
+
+	figcaption h3 {
+		font-size: 1.25rem;
+		margin-bottom: 0.4rem;
+	}
+
+	figcaption p {
+		font-size: 0.93rem;
+		color: var(--text-secondary);
+		line-height: 1.6;
+	}
+
+	.show-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		list-style: none;
+		margin-top: 0.7rem;
+	}
+
+	.show-tags li {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		color: var(--text-muted);
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius-xl);
+		padding: 0.05rem 0.55rem;
+	}
+
+	/* The first card spans two columns, cropped wider so it's as tall as its neighbours. */
+	.show-card-wide {
+		grid-column: span 2;
+	}
+
+	.show-card-wide .show-media {
+		aspect-ratio: 8 / 5;
+	}
+
+	@media (min-width: 640px) {
+		.show-card-wide h3 {
+			font-size: 1.6rem;
+		}
+
+		.show-card-wide p {
+			font-size: 1.02rem;
+			max-width: 36rem;
+		}
+	}
+
+	/* Two small columns on a phone. */
+	@media (max-width: 639px) {
+		.showcase-grid {
+			grid-template-columns: 1fr 1fr;
+			gap: 1.75rem 0.75rem;
+			margin-top: 2.5rem;
+		}
+
+		figcaption {
+			padding-top: 0.65rem;
+		}
+
+		figcaption h3 {
+			font-size: 1.02rem;
+		}
+
+		figcaption p {
+			font-size: 0.8rem;
+			line-height: 1.5;
+		}
+
+		.show-tags {
+			display: none;
+		}
+	}
+</style>

@@ -1,0 +1,6 @@
+{
+  "order": 6,
+  "icon": "volume-2",
+  "title": "Sound in and out",
+  "desc": "Shaders can hear the microphone or the phone's own playback, play tracker modules, and make their own sound in a sound pass. Shows string shaders and music together."
+}

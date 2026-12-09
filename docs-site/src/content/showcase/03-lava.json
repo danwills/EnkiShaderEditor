@@ -1,0 +1,12 @@
+{
+  "order": 3,
+  "name": "Lava Metaballs",
+  "desc": "A lava lamp whose blobs float in a Schrödinger's smoke fluid. Fling one and the swirls it sheds sweep the others along.",
+  "tags": [
+    "touch",
+    "buffers",
+    "fluid"
+  ],
+  "poster": "media/made-lava.webp",
+  "video": "media/made-lava.webm"
+}

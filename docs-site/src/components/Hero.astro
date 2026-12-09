@@ -1,215 +1,263 @@
 ---
+import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
 import GitHubIcon from './GitHubIcon.astro';
 const base = import.meta.env.BASE_URL;
+
+// The wall behind the headline: every showcase shader with a clip, dealt into three columns
+// that drift in turns up and down. Each column is drawn twice, so the drift loops seamlessly.
+const shaders = (await getCollection('showcase'))
+	.map(entry => entry.data)
+	.filter(s => s.hero)
+	.sort((a, b) => a.order - b.order);
+const columns = [0, 1, 2].map(c => shaders.filter((_, i) => i % 3 === c));
 ---
 
 <section class="hero">
-  <div class="grid-overlay"></div>
-  <div class="gradient-orb hero-orb-1"></div>
-  <div class="gradient-orb hero-orb-2"></div>
-  <div class="hero-noise"></div>
+	<div class="container hero-content">
+		<div class="hero-text">
+			<p class="hero-kicker">GLSL on Android · free and open source</p>
+			<h1 class="hero-title">
+				Shaders you can <em>wander around in.</em>
+			</h1>
+			<p class="hero-desc">
+				Enki Shader Editor runs your shader behind the code while you write it, and keeps up
+				when shaders get big: slow frames are drawn in bands so the phone stays usable,
+				buffers can run thousands of steps a frame, and any moment can be saved far beyond
+				screen resolution, or as a video. Every shader on this page runs in Enki, on a phone.
+			</p>
+			<div class="hero-actions">
+				<a href="#download" class="btn btn-primary">
+					<Icon name="download" size={18} />
+					Download
+				</a>
+				<a href="#made" class="btn btn-secondary">
+					<Icon name="sparkles" size={18} />
+					See what it makes
+				</a>
+				<a href="https://github.com/danwills/EnkiShaderEditor" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+					<GitHubIcon size={18} />
+					Source
+				</a>
+			</div>
+		</div>
+	</div>
 
-  <div class="container hero-content">
-    <div class="hero-text">
-      <p class="hero-fork animate-in">
-        A fork of <a href="https://github.com/markusfisch/ShaderEditor" target="_blank" rel="noopener noreferrer">ShaderEditor</a> by Markus Fisch
-      </p>
-      <h1 class="hero-title animate-in">
-        <span class="hero-title-line">Sketch with shaders.</span>
-        <span class="hero-title-line hero-title-gradient">Nudge a number.</span>
-        <span class="hero-title-line">See what happens.</span>
-      </h1>
-
-      <p class="hero-desc animate-in delay-1">
-        A GLSL editor for Android where the shader runs behind your code while
-        you write it. Shaders can read touch, motion sensors, the camera, sound
-        and their own previous frame, so there's plenty to poke at. Keep one as
-        your live wallpaper, or save stills, frame sequences and MP4s of what
-        you find. Free and open source.
-      </p>
-
-      <div class="hero-actions animate-in delay-2">
-        <a href="#download" class="btn btn-primary">
-          <Icon name="download" size={18} />
-          Download
-        </a>
-        <a href="https://github.com/danwills/EnkiShaderEditor" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-          <GitHubIcon size={18} />
-          Source Code
-        </a>
-      </div>
-
-      <div class="hero-stats animate-in delay-3">
-        <div class="hero-stat">
-          <span class="hero-stat-value">40+</span>
-          <span class="hero-stat-label">Uniforms</span>
-        </div>
-        <div class="hero-stat-sep"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-value">10</span>
-          <span class="hero-stat-label">Sensors</span>
-        </div>
-        <div class="hero-stat-sep"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-value">GLSL ES 1.0 &amp; 3.x</span>
-          <span class="hero-stat-label">Shaders</span>
-        </div>
-        <div class="hero-stat-sep"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-value">MIT</span>
-          <span class="hero-stat-label">Open Source</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-visual animate-in delay-2">
-      <div class="hero-phone">
-        <div class="hero-phone-notch"></div>
-        <div class="hero-phone-screen">
-          <video autoplay loop muted playsinline poster={`${base}media/hero-editor.webp`}>
-            <source src={`${base}media/hero-editor.webm`} type="video/webm" />
-          </video>
-        </div>
-      </div>
-    </div>
-  </div>
+	<div class="hero-wall" aria-hidden="true">
+		{columns.map((col, c) => (
+			<div class={`wall-col wall-col-${c}`}>
+				<div class="wall-track">
+					{[0, 1].map(copy => col.map(s => (
+						<figure class="wall-tile">
+							{s.video ? (
+								<video muted loop playsinline preload="none" poster={`${base}${s.poster}`} data-src={`${base}${s.video}`} style={s.position ? `object-position: ${s.position}` : undefined}></video>
+							) : (
+								<img src={`${base}${s.poster}`} alt="" loading={copy ? 'lazy' : 'eager'} style={s.position ? `object-position: ${s.position}` : undefined} />
+							)}
+							<figcaption>{s.name}</figcaption>
+						</figure>
+					)))}
+				</div>
+			</div>
+		))}
+	</div>
 </section>
 
+<script>
+	// Play the wall's clips only while they're on screen (and not at all for reduced motion).
+	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const videos = document.querySelectorAll<HTMLVideoElement>('.hero-wall video');
+	if (!still && 'IntersectionObserver' in window) {
+		const io = new IntersectionObserver(entries => {
+			for (const e of entries) {
+				const v = e.target as HTMLVideoElement;
+				if (e.isIntersecting) {
+					if (!v.src) v.src = v.dataset.src ?? '';
+					v.play().catch(() => {});
+				} else {
+					v.pause();
+				}
+			}
+		}, { threshold: 0.1 });
+		videos.forEach(v => io.observe(v));
+	}
+</script>
+
 <style>
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    padding-top: 72px;
-    overflow-x: clip;
-  }
+	.hero {
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		position: relative;
+		padding-top: 72px;
+		overflow: hidden;
+		isolation: isolate;
+	}
 
-  .hero-noise {
-    position: absolute; inset: 0;
-    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 0;
-  }
+	/* Fades the wall out behind the words. */
+	.hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		background: linear-gradient(90deg, var(--bg-deep) 42%, rgba(16, 13, 11, 0.7) 52%, transparent 66%);
+	}
 
-  .hero-orb-1 {
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
-    top: -10%; right: -5%;
-    animation: pulse-glow 8s ease-in-out infinite, float 12s ease-in-out infinite;
-  }
+	.hero-content {
+		position: relative;
+		z-index: 2;
+		width: 100%;
+	}
 
-  .hero-orb-2 {
-    width: 500px; height: 500px;
-    background: radial-gradient(circle, var(--accent-magenta), transparent 70%);
-    bottom: -15%; left: -10%;
-    animation: pulse-glow 10s ease-in-out infinite 2s, float 15s ease-in-out infinite 3s;
-  }
+	.hero-text {
+		max-width: 540px;
+		padding: 4rem 0;
+	}
 
-  .hero-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-    position: relative; z-index: 1;
-  }
+	.hero-kicker {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		letter-spacing: 0.06em;
+		color: var(--accent);
+		margin-bottom: 1.25rem;
+	}
 
-  .hero-fork {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    margin-bottom: 1.25rem;
-  }
+	.hero-title {
+		font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+		line-height: 0.98;
+		letter-spacing: -0.035em;
+		margin-bottom: 1.75rem;
+		text-wrap: balance;
+	}
 
-  .hero-fork a {
-    color: var(--text-secondary);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
+	.hero-title em {
+		font-style: normal;
+		color: var(--accent);
+	}
 
-  .hero-title {
-    font-size: clamp(2.5rem, 6vw, 4.25rem);
-    margin-bottom: 1.5rem;
-  }
+	.hero-desc {
+		font-size: 1.125rem;
+		color: var(--text-secondary);
+		line-height: 1.75;
+		margin-bottom: 2.25rem;
+	}
 
-  .hero-title-line { display: block; }
+	.hero-actions {
+		display: flex;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
 
-  .hero-title-gradient {
-    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta), var(--accent-violet));
-    background-size: 200% 200%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: gradient-shift 6s ease infinite;
-  }
+	/* ─── The wall ─── */
+	.hero-wall {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		right: max(-2rem, calc((100vw - var(--container)) / 2 - 2rem));
+		width: min(50vw, 640px);
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		--gap: 14px;
+		gap: var(--gap);
+		transform: rotate(-6deg) scale(1.12);
+		z-index: 0;
+		mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+		-webkit-mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+	}
 
-  .hero-desc {
-    font-size: 1.15rem; color: var(--text-secondary);
-    line-height: 1.8; max-width: 520px; margin-bottom: 2rem;
-  }
+	.wall-col {
+		overflow: hidden;
+	}
 
-  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+	.wall-track {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap);
+		animation: drift-up 70s linear infinite;
+	}
 
-  .hero-stats {
-    display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
-  }
+	.wall-col-1 .wall-track {
+		animation-name: drift-down;
+		animation-duration: 85s;
+	}
 
-  .hero-stat { display: flex; flex-direction: column; gap: 0.15rem; }
+	.wall-col-2 .wall-track {
+		animation-duration: 60s;
+	}
 
-  .hero-stat-value {
-    font-family: var(--font-display);
-    font-size: 1.5rem; font-weight: 700;
-    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
+	@keyframes drift-up {
+		from { transform: translateY(0); }
+		to { transform: translateY(calc(-50% - var(--gap) / 2)); }
+	}
 
-  .hero-stat-label {
-    font-family: var(--font-mono);
-    font-size: 0.65rem; color: var(--text-muted);
-    text-transform: uppercase; letter-spacing: 0.08em;
-  }
+	@keyframes drift-down {
+		from { transform: translateY(calc(-50% - var(--gap) / 2)); }
+		to { transform: translateY(0); }
+	}
 
-  .hero-stat-sep {
-    width: 1px; height: 32px;
-    background: rgba(255,255,255,0.08);
-  }
+	.wall-tile {
+		position: relative;
+		aspect-ratio: 360 / 560;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		background: var(--bg-card);
+		box-shadow: 0 0 0 1px var(--line), 0 20px 50px rgba(0, 0, 0, 0.45);
+	}
 
-  .hero-visual {
-    position: relative; display: flex; justify-content: center;
-  }
+	.wall-tile video,
+	.wall-tile img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
 
-  .hero-phone {
-    width: 280px;
-    background: #1a1d2b; border-radius: 36px; padding: 12px;
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 25px 80px rgba(0,0,0,0.6), var(--glow-cyan);
-    position: relative;
-  }
+	.wall-tile figcaption {
+		position: absolute;
+		left: 0.6rem;
+		bottom: 0.6rem;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		color: #fff;
+		background: rgba(16, 13, 11, 0.6);
+		backdrop-filter: blur(6px);
+		padding: 0.15rem 0.5rem;
+		border-radius: var(--radius-xl);
+	}
 
-  .hero-phone-notch {
-    width: 100px; height: 24px;
-    background: #1a1d2b;
-    border-radius: 0 0 16px 16px;
-    position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 2;
-  }
+	@media (prefers-reduced-motion: reduce) {
+		.wall-track {
+			animation: none;
+		}
+	}
 
-  .hero-phone-screen {
-    border-radius: 24px; overflow: hidden;
-    aspect-ratio: 9/19; background: var(--bg-surface);
-  }
+	@media (max-width: 900px) {
+		.hero {
+			min-height: auto;
+			padding-top: 72px;
+		}
 
-  .hero-phone-screen video,
-  .hero-phone-screen img {
-    width: 100%; height: 100%; object-fit: cover;
-  }
+		.hero::after {
+			display: none;
+		}
 
-  @media (max-width: 900px) {
-    .hero { min-height: auto; padding-top: 96px; padding-bottom: 3rem; }
-    .hero-content { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
-    .hero-desc { margin-left: auto; margin-right: auto; }
-    .hero-actions { justify-content: center; }
-    .hero-stats { justify-content: center; }
-    .hero-visual { order: -1; }
-    .hero-phone { width: 200px; }
-  }
+		.hero-wall {
+			position: relative;
+			right: auto;
+			width: auto;
+			height: 340px;
+			margin: 0 -1rem;
+			order: -1;
+			transform: rotate(-4deg) scale(1.15);
+			--gap: 10px;
+			padding: 0 1rem;
+			mask-image: linear-gradient(to bottom, transparent, black 18%, black 75%, transparent);
+			-webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 75%, transparent);
+		}
+
+		.hero-text {
+			padding: 1rem 0 3.5rem;
+		}
+	}
 </style>

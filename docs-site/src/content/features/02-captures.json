@@ -1,0 +1,6 @@
+{
+  "order": 2,
+  "icon": "image",
+  "title": "Captures far past the screen",
+  "desc": "Save any frame at up to 8K and beyond, tiled and oversampled, with buffers and stored state carried into every tile."
+}

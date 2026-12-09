@@ -1,0 +1,11 @@
+{
+  "order": 2,
+  "name": "Neon Relics",
+  "desc": "Five 80s relics in a synthwave studio: a chrome gyroscope, quartz, amethyst, a gold band and an orrery of mirror spheres, all moving to the microphone.",
+  "tags": [
+    "mic",
+    "touch"
+  ],
+  "poster": "media/made-neon-relics.webp",
+  "video": "media/made-neon-relics.webm"
+}

@@ -3,7 +3,6 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { faqLoader } from './loaders/faq.ts';
 
-const accent = z.enum(['cyan', 'magenta', 'violet', 'lime', 'orange']);
 const icon = z.enum([
 	'zap',
 	'palette',
@@ -74,29 +73,26 @@ const features = defineCollection({
 		icon,
 		title: z.string(),
 		desc: z.string(),
-		detail: z.string(),
-		media: z.string(),
-		mediaType: z.enum(['video', 'image']),
-		poster: z.string().optional(),
-		accent,
 	}),
 });
 
-const gallery = defineCollection({
+const showcase = defineCollection({
 	loader: glob({
-		base: './src/content/gallery',
+		base: './src/content/showcase',
 		pattern: '**/*.json',
 	}),
 	schema: z.object({
-		group: z.enum(['editing', 'library', 'output']),
 		order: z.number().int().positive(),
-		title: z.string(),
+		name: z.string(),
 		desc: z.string(),
-		icon,
-		accent,
-		src: z.string(),
-		type: z.enum(['image', 'video']),
-		poster: z.string().optional(),
+		tags: z.array(z.string()).default([]),
+		poster: z.string(),
+		video: z.string().optional(),
+		position: z.string().optional(),
+		// a landscape version for the first, two-column card
+		widePoster: z.string().optional(),
+		wideVideo: z.string().optional(),
+		hero: z.boolean().default(true),
 	}),
 });
 
@@ -104,5 +100,5 @@ export const collections = {
 	walkthroughs,
 	faq,
 	features,
-	gallery,
+	showcase,
 };
