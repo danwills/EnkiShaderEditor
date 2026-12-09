@@ -1226,3 +1226,5 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   enough for a branch (remind him). Released 2.38.6 (104): the sensor samples, 50-a-second sensors and the typo fix;
   bundle and APK in ~/dev/shaderEditor/release, the site offers the new APK; squashed UltraRestArea to master
   with the new landing page.
+- **Wrap-up.** Dan: remind him about the Play upload in the morning. Left a reminder in Claude's memory for the
+  next session (upload enki-2.38.6-104.aab; ask how the sensor samples went).
