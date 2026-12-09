@@ -1189,3 +1189,4 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   WebM; the GIFs went to Dan as files. The README's three Markus-era screenshots are replaced by new stills.
 - **"Costly", not "slow".** Dan: instead of "shaders that are slow", say "that are costly", so it's clear the work
   is worth it. Changed in the What Enki adds intro.
+- **"Expensive shaders stay smooth".** Dan, likewise for the first feature's title (was "Slow shaders stay smooth").
