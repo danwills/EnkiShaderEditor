@@ -1,5 +1,15 @@
 # Ultra Rest Area
 
+> **Superseded (2026-12-07).** Ultra Rest Area is now planned as a differently branded build of
+> UltraIterator, not an Enki flavour: UltraIterator's settings put testers off, so URA becomes
+> UltraIterator with far simpler controls, plus Enki shader packs, priced per pack. Shaders render
+> to a texture and play in place of fractals, through UltraIterator's whole pipeline; a "fixed"
+> view locks a shader to the screen and passes all touch through. A spike is in UltraIterator's
+> debug builds (Show › Shader Spike). Packs only hold shaders Dan wrote or wrote with him (no
+> Shadertoy pastes, whose default licence is non-commercial). The pack format will likely follow
+> Enki's pack and PackShow formats, so changes to those now matter to UltraIterator too. The
+> `ultrarestarea` flavour here and the plan below are the October 2026 version, kept for reference.
+
 A second app built from this codebase: a place to rest in front of gorgeous, fascinating
 shaders, where **every pixel is a shader** - no Android UI at all. Its own screens, built from
 shaders, lead through a curated library of shader sets, which can be configured (pacing, which

@@ -1,0 +1,6 @@
+{
+  "order": 4,
+  "icon": "layers",
+  "title": "Buffers, ShaderToy style",
+  "desc": "Offscreen buffer passes with their own sizes and formats, a Common section every pass shares, and a setting to run the passes several times a frame for simulations."
+}

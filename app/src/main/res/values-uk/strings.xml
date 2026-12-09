@@ -633,6 +633,24 @@
 	<string name="sample_texture_rationale">Як малювати текстури</string>
 	<string name="sample_touch_name">Дотик</string>
 	<string name="sample_touch_rationale">Як обробляти сенсорне введення</string>
+	<string name="sample_gyroscope_name">Гіроскоп</string>
+	<string name="sample_gyroscope_rationale">Змінна gyroscope: вектор, що повертається разом із телефоном. Поверніть телефон і стежте, як точка рухається кулею.</string>
+	<string name="sample_light_name">Люксметр</string>
+	<string name="sample_light_rationale">Змінна light: освітленість у люксах. Закрийте датчик біля фронтальної камери або піднесіть телефон до лампи.</string>
+	<string name="sample_linear_name">Струс</string>
+	<string name="sample_linear_rationale">Змінна linear: прискорення без сили тяжіння. Різко зсуньте телефон або струсніть його.</string>
+	<string name="sample_magnetic_name">Компас</string>
+	<string name="sample_magnetic_rationale">Змінна magnetic: магнітне поле в мкТл. Покладіть телефон горизонтально, і N вкаже на магнітну північ.</string>
+	<string name="sample_mic_name">Рівень мікрофона</string>
+	<string name="sample_mic_rationale">Змінна micAmplitude: гучність звуку з мікрофона на індикаторі в децибелах.</string>
+	<string name="sample_pressure_name">Барометр</string>
+	<string name="sample_pressure_rationale">Змінна pressure: атмосферний тиск у гПа. Тонка стрілка робить оберт на кожен гПа, це близько 8 метрів висоти.</string>
+	<string name="sample_proximity_name">Датчик наближення</string>
+	<string name="sample_proximity_rationale">Змінна proximity: наскільки близько щось до датчика вгорі екрана. Проведіть над ним рукою.</string>
+	<string name="sample_rotation_vector_name">Вектор повороту</string>
+	<string name="sample_rotation_vector_rationale">Змінна rotationVector: як телефон повернутий у просторі. Повертайте телефон, щоб оглянути куб, який лишається на місці.</string>
+	<string name="sample_spectrum_name">Спектр звуку</string>
+	<string name="sample_spectrum_rationale">Текстура audioSpectrum: спектр і звукова хвиля з мікрофона або того, що грає телефон.</string>
 
 	<!-- Database -->
 	<string name="default_shader">За замовчуванням</string>

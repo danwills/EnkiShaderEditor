@@ -607,6 +607,24 @@
 	<string name="sample_texture_rationale">如何渲染紋理圖像</string>
 	<string name="sample_touch_name">觸碰回饋</string>
 	<string name="sample_touch_rationale">如何處理觸碰輸入</string>
+	<string name="sample_gyroscope_name">陀螺儀</string>
+	<string name="sample_gyroscope_rationale">gyroscope 變數：隨手機一起轉動的向量。轉動手機，看圓點繞著球移動。</string>
+	<string name="sample_light_name">照度計</string>
+	<string name="sample_light_rationale">light 變數：以勒克斯為單位的光照強度。遮住前置鏡頭旁的感應器，或把手機靠近燈。</string>
+	<string name="sample_linear_name">搖一搖</string>
+	<string name="sample_linear_rationale">linear 變數：去掉重力後的加速度。快速移動或搖晃手機。</string>
+	<string name="sample_magnetic_name">指南針</string>
+	<string name="sample_magnetic_rationale">magnetic 變數：以微特斯拉為單位的磁場。把手機平放，N 會指向磁北。</string>
+	<string name="sample_mic_name">麥克風音量</string>
+	<string name="sample_mic_rationale">micAmplitude 變數：麥克風聽到的音量，以分貝表顯示。</string>
+	<string name="sample_pressure_name">氣壓計</string>
+	<string name="sample_pressure_rationale">pressure 變數：以百帕為單位的氣壓。細針每百帕轉一圈，約相當於 8 公尺高度。</string>
+	<string name="sample_proximity_name">距離感應</string>
+	<string name="sample_proximity_rationale">proximity 變數：物體離螢幕頂部感應器有多近。用手在上方揮一揮。</string>
+	<string name="sample_rotation_vector_name">旋轉向量</string>
+	<string name="sample_rotation_vector_rationale">rotationVector 變數：手機在空間中的朝向。轉動手機，從各個方向觀察固定不動的立方體。</string>
+	<string name="sample_spectrum_name">音訊頻譜</string>
+	<string name="sample_spectrum_rationale">audioSpectrum 紋理：麥克風或手機正在播放的聲音的頻譜和波形。</string>
 
 	<string name="default_shader">預設</string>
 

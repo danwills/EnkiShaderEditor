@@ -1,0 +1,12 @@
+{
+  "order": 7,
+  "name": "Powder MPM",
+  "desc": "A Powder Toy-style sandbox on an MPM solver: sand that heaps and slumps into mud, water, jelly and rock, with sound made from the simulation.",
+  "tags": [
+    "touch",
+    "buffers",
+    "sound"
+  ],
+  "poster": "media/made-powder.webp",
+  "video": "media/made-powder.webm"
+}

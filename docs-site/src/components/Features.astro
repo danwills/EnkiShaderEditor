@@ -1,200 +1,213 @@
 ---
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
-
+import Inputs from './Inputs.astro';
 const base = import.meta.env.BASE_URL;
-const accentVars = {
-	cyan: 'var(--accent-cyan)',
-	magenta: 'var(--accent-magenta)',
-	violet: 'var(--accent-violet)',
-	lime: 'var(--accent-lime)',
-	orange: 'var(--accent-orange)',
-} as const;
+
+// Code scrolling past in the editor, the shader running behind it (screen recordings from a phone).
+const codeClips = [
+	{ name: 'Neon Relics', slug: 'neon-relics' },
+	{ name: 'Lava Metaballs', slug: 'lava' },
+];
 
 const features = (await getCollection('features'))
-	.map(entry => ({
-		id: entry.id,
-		...entry.data,
-		media: `${base}${entry.data.media}`,
-		poster: entry.data.poster ? `${base}${entry.data.poster}` : undefined,
-		accentVar: accentVars[entry.data.accent],
-	}))
+	.map(entry => entry.data)
 	.sort((a, b) => a.order - b.order);
+
+// What came with Markus' ShaderEditor and is all still here.
+const inherited = [
+	'Live preview behind the code',
+	'Error highlighting',
+	'Multi-touch',
+	'9 sensors and the microphone',
+	'Front and back camera',
+	'Textures and cube maps',
+	'Backbuffer feedback',
+	'GLSL ES 1.0 and 3.x',
+	'Live wallpaper',
+	'Battery and date uniforms',
+];
 ---
 
-<section class="section" id="features">
+<section class="section features" id="features">
 	<div class="container">
-		<span class="section-label">Features</span>
-		<h2 class="section-title">Things to play with</h2>
-		<p class="section-desc">
-			Ways to feed a shader, watch it and keep it around, all on your phone.
-		</p>
+		<div class="features-intro">
+			<div>
+				<span class="section-label">What Enki adds</span>
+				<h2 class="section-title">Built for big shaders</h2>
+				<p class="section-desc">
+					Enki started from Markus Fisch's ShaderEditor and grew towards shaders that are costly,
+					stateful, many-passed or noisy, and towards getting what they make off the phone.
+				</p>
+				<p class="section-desc features-code-note">
+					The code sits over the running shader, so every change shows up behind it as you type.
+				</p>
+			</div>
+			<div class="code-clips">
+				{codeClips.map(c => (
+					<figure class="code-clip">
+						<video muted loop playsinline preload="none" poster={`${base}media/code-${c.slug}.webp`} data-src={`${base}media/code-${c.slug}.webm`} aria-label={`Scrolling through ${c.name}'s code in the editor, the shader running behind it`}></video>
+						<figcaption>{c.name} in the editor</figcaption>
+					</figure>
+				))}
+			</div>
+		</div>
 
-		<div class="features-list">
-			{features.map((f, i) => (
-				<div class={`feature-row ${i % 2 === 1 ? 'feature-row-reverse' : ''}`}>
-					<div class="feature-media">
-						<div class="feature-phone" style={`--card-accent: ${f.accentVar};`}>
-							<div class="feature-screen">
-								{f.mediaType === 'video' ? (
-									<video class="lazy-video" loop muted playsinline preload="none" poster={f.poster} data-src={f.media}>
-										<source data-src={f.media} type="video/webm" />
-									</video>
-								) : (
-									<img src={f.media} alt={f.title} loading="lazy" />
-								)}
-							</div>
-						</div>
-					</div>
-					<div class="feature-text">
-						<div class="feature-icon-wrap" style={`--icon-accent: ${f.accentVar};`}>
-							<Icon name={f.icon} size={22} />
-						</div>
-						<h3 class="feature-title">{f.title}</h3>
-						<p class="feature-desc-main">{f.desc}</p>
-						<p class="feature-detail">{f.detail}</p>
-					</div>
-				</div>
+		<div class="feature-grid">
+			{features.map(f => (
+				<article class="feature">
+					<span class="feature-icon"><Icon name={f.icon} size={22} /></span>
+					<h3>{f.title}</h3>
+					<p>{f.desc}</p>
+				</article>
 			))}
 		</div>
+
+		<div class="inherited">
+			<p class="inherited-label">And everything ShaderEditor already did:</p>
+			<ul>
+				{inherited.map(item => <li>{item}</li>)}
+			</ul>
+		</div>
+
+		<Inputs />
 	</div>
 </section>
 
 <script>
-	const observer = new IntersectionObserver(entries => {
-		entries.forEach(entry => {
-			const video = entry.target;
-			if (!(video instanceof HTMLVideoElement)) {
-				return;
-			}
-			if (entry.isIntersecting) {
-				const source = video.querySelector('source[data-src]');
-				if (source) {
-					const src = source.getAttribute('data-src');
-					if (src) {
-						source.setAttribute('src', src);
-						source.removeAttribute('data-src');
-						video.load();
-					}
+	// The editor clips play only while on screen, and not for reduced motion.
+	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const videos = document.querySelectorAll<HTMLVideoElement>('.code-clip video');
+	if (!still && 'IntersectionObserver' in window) {
+		const io = new IntersectionObserver(entries => {
+			for (const e of entries) {
+				const v = e.target as HTMLVideoElement;
+				if (e.isIntersecting) {
+					if (!v.src) v.src = v.dataset.src ?? '';
+					v.play().catch(() => {});
+				} else {
+					v.pause();
 				}
-				video.play().catch(() => {});
-			} else {
-				video.pause();
 			}
-		});
-	}, { threshold: 0.3 });
-
-	document.querySelectorAll('.lazy-video').forEach(v => observer.observe(v));
+		}, { threshold: 0.25 });
+		videos.forEach(v => io.observe(v));
+	}
 </script>
 
 <style>
-	.features-list {
-		display: flex;
-		flex-direction: column;
-		gap: clamp(4rem, 8vw, 7rem);
-		margin-top: 4rem;
-	}
-
-	.feature-row {
+	.features-intro {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: 1fr auto;
 		gap: 3rem;
 		align-items: center;
 	}
 
-	.feature-row-reverse { direction: rtl; }
-	.feature-row-reverse > * { direction: ltr; }
+	.features-code-note {
+		margin-top: 1rem;
+	}
 
-	.feature-media {
+	.code-clips {
 		display: flex;
-		justify-content: center;
+		gap: 1rem;
 	}
 
-	.feature-phone {
+	.code-clip {
+		margin: 0;
 		width: 220px;
-		background: #1a1d2b;
-		border-radius: 28px;
-		padding: 8px;
-		box-shadow:
-			0 0 0 1px rgba(255,255,255,0.06),
-			0 12px 40px rgba(0,0,0,0.4);
-		position: relative;
-		transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 	}
 
-	.feature-phone::before {
-		content: '';
-		position: absolute;
-		top: -1px; left: 20%; right: 20%; height: 1px;
-		background: linear-gradient(90deg, transparent, var(--card-accent, var(--accent-cyan)), transparent);
-		opacity: 0; transition: opacity 0.4s;
+	.code-clip video {
+		display: block;
+		width: 100%;
+		aspect-ratio: 432 / 854;
+		object-fit: cover;
+		border-radius: var(--radius-lg);
+		background: var(--bg-card);
+		box-shadow: 0 0 0 1px var(--line), 0 20px 50px rgba(0, 0, 0, 0.45);
 	}
 
-	.feature-phone::after {
-		content: '';
-		position: absolute;
-		width: 180px; height: 180px; border-radius: 50%;
-		background: var(--card-accent);
-		filter: blur(80px); opacity: 0;
-		top: -40px; right: -40px;
-		transition: opacity 0.5s;
-		pointer-events: none; z-index: -1;
-	}
-
-	.feature-phone:hover {
-		transform: translateY(-6px);
-		box-shadow:
-			0 0 0 1px rgba(255,255,255,0.1),
-			0 20px 60px rgba(0,0,0,0.5),
-			0 0 40px color-mix(in srgb, var(--card-accent) 12%, transparent);
-	}
-
-	.feature-phone:hover::before { opacity: 0.6; }
-	.feature-phone:hover::after { opacity: 0.12; }
-
-	.feature-screen {
-		border-radius: 20px;
-		overflow: hidden;
-		aspect-ratio: 9/19;
-		background: var(--bg-surface);
-	}
-
-	.feature-screen video,
-	.feature-screen img {
-		width: 100%; height: 100%; object-fit: cover;
-	}
-
-	.feature-icon-wrap {
-		width: 44px; height: 44px;
-		border-radius: 12px;
-		background: color-mix(in srgb, var(--icon-accent) 10%, transparent);
-		border: 1px solid color-mix(in srgb, var(--icon-accent) 20%, transparent);
-		display: flex; align-items: center; justify-content: center;
-		margin-bottom: 1rem;
-		color: var(--icon-accent);
-	}
-
-	.feature-title {
-		font-family: var(--font-display);
-		font-size: 1.5rem; font-weight: 700;
-		margin-bottom: 0.75rem;
-	}
-
-	.feature-desc-main {
-		font-size: 1.05rem; color: var(--text-primary);
-		line-height: 1.6; margin-bottom: 0.75rem;
-	}
-
-	.feature-detail {
-		font-size: 0.9rem; color: var(--text-secondary);
-		line-height: 1.8;
+	.code-clip figcaption {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		color: var(--text-muted);
+		margin-top: 0.6rem;
+		text-align: center;
 	}
 
 	@media (max-width: 900px) {
-		.feature-row, .feature-row-reverse {
-			grid-template-columns: 1fr; direction: ltr;
+		.features-intro {
+			grid-template-columns: 1fr;
+			gap: 2rem;
 		}
-		.feature-media { justify-content: center; }
-		.feature-phone { width: 180px; }
+
+		.code-clip {
+			width: auto;
+			flex: 1;
+		}
+	}
+
+	.features {
+		background: var(--bg-surface);
+		border-top: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.feature-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 1px;
+		margin-top: 3.5rem;
+		background: var(--line);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+	}
+
+	.feature {
+		background: var(--bg-surface);
+		padding: 2rem 1.75rem;
+	}
+
+	.feature-icon {
+		display: inline-flex;
+		color: var(--accent);
+		margin-bottom: 1rem;
+	}
+
+	.feature h3 {
+		font-size: 1.3rem;
+		margin-bottom: 0.6rem;
+	}
+
+	.feature p {
+		color: var(--text-secondary);
+		font-size: 0.95rem;
+		line-height: 1.65;
+	}
+
+	.inherited {
+		margin-top: 2.5rem;
+	}
+
+	.inherited-label {
+		color: var(--text-muted);
+		font-size: 0.9rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.inherited ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		list-style: none;
+	}
+
+	.inherited li {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--text-secondary);
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius-xl);
+		padding: 0.2rem 0.75rem;
 	}
 </style>

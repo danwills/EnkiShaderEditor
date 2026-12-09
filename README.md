@@ -26,9 +26,9 @@ Enki is a fork of Markus Fisch's
 wandering around inside shaders. It installs alongside the original app.
 
 <p align="center">
-	<img src="docs-site/public/media/hero-editor.webp" alt="Editing a shader with it running behind the code" width="200"/>
-	<img src="docs-site/public/media/feat-touch.webp" alt="A multi-touch shader" width="200"/>
-	<img src="docs-site/public/media/feat-editor.webp" alt="Completions in the editor" width="200"/>
+	<img src="docs-site/public/media/code-neon-relics.webp" alt="Editing Neon Relics with it running behind the code" width="200"/>
+	<img src="docs-site/public/media/made-boulder.webp" alt="Floating Boulder, a shader made in Enki" width="200"/>
+	<img src="docs-site/public/media/code-lava.webp" alt="Editing Lava Metaballs with it running behind the code" width="200"/>
 </p>
 
 ## Things to play with

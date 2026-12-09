@@ -1,0 +1,6 @@
+{
+  "order": 7,
+  "icon": "clock",
+  "title": "State that survives",
+  "desc": "A running shader keeps its state through edits, pauses, rotation and leaving the app. Shaders that keep state in rows of pixels can keep it through a change of resolution too."
+}

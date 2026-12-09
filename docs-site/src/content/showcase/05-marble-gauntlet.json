@@ -1,0 +1,11 @@
+{
+  "order": 5,
+  "name": "Marble Gauntlet",
+  "desc": "A marble race down a pastel course, the camera chasing the leader.",
+  "tags": [
+    "touch",
+    "physics"
+  ],
+  "poster": "media/made-marble-gauntlet.webp",
+  "video": "media/made-marble-gauntlet.webm"
+}

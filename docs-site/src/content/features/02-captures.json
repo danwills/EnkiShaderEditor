@@ -1,0 +1,6 @@
+{
+  "order": 2,
+  "icon": "image",
+  "title": "Captures bigger than the screen",
+  "desc": "Save a frame at up to 8x the screen's resolution or presets up to 8K, rendered in tiles and optionally oversampled, with buffers and stored state carried into every tile. A big capture can take a while."
+}

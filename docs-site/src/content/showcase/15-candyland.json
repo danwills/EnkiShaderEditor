@@ -1,0 +1,11 @@
+{
+  "order": 15,
+  "name": "Candyland Traverse",
+  "desc": "Seven glass balls rolling across a pastel landscape.",
+  "tags": [
+    "touch",
+    "physics"
+  ],
+  "poster": "media/made-candyland.webp",
+  "video": "media/made-candyland.webm"
+}

@@ -9,8 +9,9 @@ everyday edits don't touch any Astro code. Every push to `master` that changes `
 | What | File(s) |
 |---|---|
 | FAQ | `FAQ.md` at the repo root. Each `## Heading` is one question; everything under it is the answer. |
-| Feature sections | `src/content/features/NN-name.json` |
-| Screenshot gallery | `src/content/gallery/{editing,library,output}/NN-name.json` |
+| Made in Enki (shader clips; the hero wall uses them too) | `src/content/showcase/NN-name.json` |
+| What Enki adds | `src/content/features/NN-name.json` |
+| "Everything ShaderEditor already did" chips | the `inherited` list in `src/components/Features.astro` |
 | Example walkthroughs | `src/content/walkthroughs/{basics,input,camera,backbuffer,advanced}/NN-name.md` |
 | Download page (APK version, hashes) | `src/pages/enki.astro` (the `apk` object at the top) and `src/components/Download.astro` |
 | Images and videos | `public/media/` |
@@ -24,46 +25,41 @@ Paths are relative to `public/`, without a leading slash: a file at
 `docs-site/public/media/screen-foo.webp` is written as `"media/screen-foo.webp"`. The site adds its
 own base path.
 
-## Adding a screenshot to the gallery
+## Adding a shader to Made in Enki
 
-1. Put the image in `public/media/`, e.g. `screen-batch-rename.webp`.
-2. Add `src/content/gallery/output/04-batch-rename.json` (copy a neighbour and change it):
+1. Put a clip and a still in `public/media/`, e.g. `made-foo.webm` and `made-foo.webp` (see
+   "Making screenshots and clips" below; portrait clips at 360 px wide suit the cards).
+2. Add `src/content/showcase/16-foo.json` (copy a neighbour and change it):
 
 ```json
 {
-  "group": "output",
-  "order": 4,
-  "title": "Batch Rename & Delete",
-  "desc": "Tidy up unnamed shaders in one go.",
-  "icon": "image",
-  "accent": "lime",
-  "src": "media/screen-batch-rename.webp",
-  "type": "image"
+  "order": 16,
+  "name": "Foo",
+  "desc": "One or two sentences on what it shows.",
+  "tags": ["touch", "buffers"],
+  "poster": "media/made-foo.webp",
+  "video": "media/made-foo.webm"
 }
 ```
 
-For a video, set `"type": "video"`, point `src` at the `.webm` and add `"poster"` with a still
-`.webp` shown before it plays.
+- Leave out `video` for a still.
+- `"position": "top"` crops from the top instead of the middle.
+- `"hero": false` keeps it off the hero wall.
+- The first entry spans two columns. Give it `widePoster` and `wideVideo` (a landscape clip, about
+  8:5) or its portrait clip is cropped hard.
 
-## Feature sections
+## What Enki adds
 
 ```json
 {
-  "order": 9,
+  "order": 10,
   "icon": "layers",
-  "title": "Buffer Passes",
-  "desc": "One-line summary shown under the title.",
-  "detail": "A longer paragraph.",
-  "media": "media/feat-buffers.webm",
-  "mediaType": "video",
-  "poster": "media/feat-buffers.webp",
-  "accent": "violet"
+  "title": "Short title",
+  "desc": "A sentence or two."
 }
 ```
 
-`mediaType` is `video` or `image`; `poster` is optional.
-
-## Walkthroughs
+## Walkthroughs (Start small)
 
 Markdown with a front-matter header: `group`, `order`, `name`, `desc`, optional `video` and
 `poster`, a list of `links` (`label` + `href`), and the shader as `code: |-` followed by indented
@@ -74,12 +70,10 @@ GLSL. The text below the header is the explanation. Copy an existing one as a te
 The build checks every entry and fails with the offending file and field if a value isn't allowed
 (the lists live in `src/content.config.ts`).
 
-- **accent:** `cyan`, `magenta`, `violet`, `lime`, `orange`
 - **icon:** `zap`, `palette`, `wallpaper`, `camera`, `layers`, `code`, `hand`, `volume-2`, `clock`,
   `cpu`, `settings`, `download`, `play`, `chevron-down`, `chevron-left`, `chevron-right`, `x`,
   `copy`, `external-link`, `book-open`, `file-code`, `terminal`, `keyboard`, `alert-triangle`,
   `library`, `image`, `sliders-horizontal`, `sparkles`
-- **gallery group:** `editing`, `library`, `output`
 - **walkthrough group:** `basics`, `input`, `camera`, `backbuffer`, `advanced`
 
 ## Editing on GitHub (no setup)

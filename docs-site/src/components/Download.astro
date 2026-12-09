@@ -1,190 +1,140 @@
 ---
+import Icon from './Icon.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
 <section class="section download-section" id="download">
-  <div class="container">
-    <div class="download-card">
-      <div class="download-glow-1 gradient-orb"></div>
-      <div class="download-glow-2 gradient-orb"></div>
-
-      <span class="section-label">Download</span>
-      <h2 class="section-title">Get Enki Shader Editor</h2>
-      <p class="download-desc">
-        Free and open source. For now, Enki is available as a direct APK download.
-      </p>
-
-      <div class="download-primary">
-        <a href={`${base}enki/`} class="btn btn-primary">Download the Enki APK</a>
-      </div>
-
-      <div class="download-meta">
-        <div class="meta-item">
-          <span class="meta-label">Version</span>
-          <span class="meta-value">2.38.5</span>
-        </div>
-        <div class="meta-divider"></div>
-        <div class="meta-item">
-          <span class="meta-label">Android</span>
-          <span class="meta-value">Android 7.0+</span>
-        </div>
-        <div class="meta-divider"></div>
-        <div class="meta-item">
-          <span class="meta-label">License</span>
-          <span class="meta-value">MIT</span>
-        </div>
-      </div>
-
-      <div class="download-support">
-        <p class="support-text">Support Enki development:</p>
-        <div class="support-links">
-          <a href="https://www.patreon.com/ultraiterator" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small">
-            Patreon
-          </a>
-        </div>
-        <p class="support-text support-text-original">Support Markus Fisch, the original author:</p>
-        <div class="support-links">
-          <a href="https://www.buymeacoffee.com/markusfisch" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small">
-            ☕ Buy me a coffee
-          </a>
-          <a href="https://liberapay.com/markusfisch/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small">
-            ❤️ Liberapay
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
+	<div class="container">
+		<div class="download-card">
+			<video class="download-bg" muted loop playsinline autoplay preload="none" poster={`${base}media/made-lava.webp`} aria-hidden="true">
+				<source src={`${base}media/made-lava.webm`} type="video/webm" />
+			</video>
+			<div class="download-body">
+				<span class="section-label">Download</span>
+				<h2 class="section-title">Get Enki Shader Editor</h2>
+				<p class="download-desc">
+					Free and open source, for Android 7.0 and up. For now it's a direct APK download,
+					and it installs alongside the original ShaderEditor.
+				</p>
+				<div class="download-actions">
+					<a href={`${base}enki/`} class="btn btn-primary">
+						<Icon name="download" size={18} />
+						Download the APK
+					</a>
+					<a href="https://github.com/danwills/EnkiShaderEditor" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+						Source on GitHub
+					</a>
+				</div>
+				<dl class="download-meta">
+					<div><dt>Version</dt><dd>2.38.6</dd></div>
+					<div><dt>Android</dt><dd>7.0+</dd></div>
+					<div><dt>License</dt><dd>MIT</dd></div>
+				</dl>
+				<p class="support">
+					Enjoying it? Support Enki on <a href="https://www.patreon.com/ultraiterator" target="_blank" rel="noopener noreferrer">Patreon</a>,
+					or Markus Fisch, who wrote the original, with a <a href="https://www.buymeacoffee.com/markusfisch" target="_blank" rel="noopener noreferrer">coffee</a>{' '}
+					or on <a href="https://liberapay.com/markusfisch/" target="_blank" rel="noopener noreferrer">Liberapay</a>.
+				</p>
+			</div>
+		</div>
+	</div>
 </section>
 
 <style>
-  .download-section {
-    padding-bottom: 6rem;
-  }
+	.download-section {
+		padding-bottom: 6rem;
+	}
 
-  .download-card {
-    background: var(--bg-card);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: var(--radius-xl);
-    padding: clamp(2.5rem, 6vw, 4rem);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
+	.download-card {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr minmax(0, 1.3fr);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		background: var(--bg-card);
+		box-shadow: 0 0 0 1px var(--line);
+		min-height: 420px;
+	}
 
-  .download-card .section-label {
-    justify-content: center;
-  }
+	.download-bg {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		mask-image: linear-gradient(to right, black 60%, transparent);
+		-webkit-mask-image: linear-gradient(to right, black 60%, transparent);
+	}
 
-  .download-card .section-label::before {
-    display: none;
-  }
+	.download-body {
+		padding: clamp(2rem, 5vw, 3.5rem);
+		align-self: center;
+	}
 
-  .download-card .section-title {
-    text-align: center;
-  }
+	.download-desc {
+		font-size: 1.05rem;
+		color: var(--text-secondary);
+		max-width: 34rem;
+		margin-bottom: 2rem;
+	}
 
-  .download-glow-1 {
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
-    top: -30%;
-    right: -10%;
-    opacity: 0.15;
-  }
+	.download-actions {
+		display: flex;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+		margin-bottom: 2rem;
+	}
 
-  .download-glow-2 {
-    width: 350px;
-    height: 350px;
-    background: radial-gradient(circle, var(--accent-violet), transparent 70%);
-    bottom: -30%;
-    left: -10%;
-    opacity: 0.15;
-  }
+	.download-meta {
+		display: flex;
+		gap: 2rem;
+		flex-wrap: wrap;
+		margin-bottom: 1.75rem;
+	}
 
-  .download-desc {
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-    margin-bottom: 2.5rem;
-    position: relative;
-  }
+	.download-meta dt {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--text-muted);
+	}
 
-  .download-primary {
-    margin-bottom: 2.5rem;
-    position: relative;
-  }
+	.download-meta dd {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1.05rem;
+	}
 
-  .support-text-original {
-    margin-top: 1.5rem;
-  }
+	.support {
+		font-size: 0.85rem;
+		color: var(--text-muted);
+		max-width: 34rem;
+	}
 
-  .download-meta {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-    position: relative;
-  }
+	.support a {
+		color: var(--text-secondary);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
 
-  .meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
+	.support a:hover {
+		color: var(--accent);
+	}
 
-  .meta-label {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-  }
+	@media (max-width: 800px) {
+		.download-card {
+			grid-template-columns: 1fr;
+		}
 
-  .meta-value {
-    font-family: var(--font-display);
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
+		.download-bg {
+			height: 220px;
+			mask-image: linear-gradient(to bottom, black 55%, transparent);
+			-webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+		}
+	}
 
-  .meta-divider {
-    width: 1px;
-    height: 32px;
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  .download-support {
-    border-top: 1px solid rgba(255, 255, 255, 0.04);
-    padding-top: 1.5rem;
-    position: relative;
-  }
-
-  .support-text {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin-bottom: 1rem;
-  }
-
-  .support-links {
-    display: flex;
-    justify-content: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .btn-small {
-    padding: 0.625rem 1.25rem;
-    font-size: 0.8rem;
-  }
-
-  @media (max-width: 600px) {
-    .meta-divider {
-      display: none;
-    }
-
-    .download-meta {
-      flex-direction: column;
-      gap: 1rem;
-    }
-  }
+	@media (prefers-reduced-motion: reduce) {
+		.download-bg {
+			display: none;
+		}
+	}
 </style>

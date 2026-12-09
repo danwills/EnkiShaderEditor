@@ -1,0 +1,10 @@
+{
+  "order": 13,
+  "name": "Rock Cliff",
+  "desc": "A weathered cliff face: blocky strata, deep joints, rust stains and moss on the ledges. Drag and pinch to explore.",
+  "tags": [
+    "touch"
+  ],
+  "poster": "media/made-rock-cliff.webp",
+  "hero": false
+}

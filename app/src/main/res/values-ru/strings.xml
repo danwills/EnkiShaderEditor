@@ -633,6 +633,24 @@
 	<string name="sample_texture_rationale">Демонстрация отрисовки текстур</string>
 	<string name="sample_touch_name">Касание</string>
 	<string name="sample_touch_rationale">Демонстрация обработки ввода касанием</string>
+	<string name="sample_gyroscope_name">Гироскоп</string>
+	<string name="sample_gyroscope_rationale">Переменная gyroscope: вектор, который поворачивается вместе с телефоном. Поверните телефон и следите, как точка движется по шару.</string>
+	<string name="sample_light_name">Люксметр</string>
+	<string name="sample_light_rationale">Переменная light: освещённость в люксах. Закройте датчик у фронтальной камеры или поднесите телефон к лампе.</string>
+	<string name="sample_linear_name">Встряска</string>
+	<string name="sample_linear_rationale">Переменная linear: ускорение без учёта силы тяжести. Резко сдвиньте телефон или встряхните его.</string>
+	<string name="sample_magnetic_name">Компас</string>
+	<string name="sample_magnetic_rationale">Переменная magnetic: магнитное поле в мкТл. Положите телефон горизонтально, и N укажет на магнитный север.</string>
+	<string name="sample_mic_name">Уровень микрофона</string>
+	<string name="sample_mic_rationale">Переменная micAmplitude: громкость звука с микрофона на индикаторе в децибелах.</string>
+	<string name="sample_pressure_name">Барометр</string>
+	<string name="sample_pressure_rationale">Переменная pressure: атмосферное давление в гПа. Тонкая стрелка делает оборот на каждый гПа, это около 8 метров высоты.</string>
+	<string name="sample_proximity_name">Датчик приближения</string>
+	<string name="sample_proximity_rationale">Переменная proximity: насколько близко что-то к датчику вверху экрана. Проведите над ним рукой.</string>
+	<string name="sample_rotation_vector_name">Вектор поворота</string>
+	<string name="sample_rotation_vector_rationale">Переменная rotationVector: как телефон повёрнут в пространстве. Поворачивайте телефон, чтобы осмотреть куб, который остаётся на месте.</string>
+	<string name="sample_spectrum_name">Спектр звука</string>
+	<string name="sample_spectrum_rationale">Текстура audioSpectrum: спектр и звуковая волна с микрофона или того, что играет телефон.</string>
 
 	<!-- Database -->
 	<string name="default_shader">По умолчанию</string>

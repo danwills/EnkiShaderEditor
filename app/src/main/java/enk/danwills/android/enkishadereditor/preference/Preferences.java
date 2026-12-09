@@ -27,6 +27,7 @@ public class Preferences {
 	public static final String RUN_MODE = "run_mode";
 	public static final String UPDATE_DELAY = "update_delay";
 	public static final String SENSOR_DELAY = "sensor_delay";
+	private static final String SENSOR_DELAY_GAME_DEFAULT = "sensor_delay_game_default";
 	public static final String USE_MICROPHONE_AUDIO = "use_microphone_audio";
 	public static final String USE_SYSTEM_AUDIO = "use_system_audio";
 	// audioSpectrum hears the shader's own Sound pass or tracker module,
@@ -152,7 +153,7 @@ public class Preferences {
 	private boolean sortByLastModification = true;
 	private int runMode = RUN_AUTO;
 	private int updateDelay = 2000;
-	private int sensorDelay = SensorManager.SENSOR_DELAY_NORMAL;
+	private int sensorDelay = SensorManager.SENSOR_DELAY_GAME;
 	private boolean useMicrophoneAudio = true;
 	private boolean useSystemAudio = false;
 	private boolean useOwnSoundAudio = true;
@@ -205,10 +206,26 @@ public class Preferences {
 
 		preferences = PreferenceManager.getDefaultSharedPreferences(
 				context);
+		migrateSensorDelay();
 
 		defaultFont = context.getString(R.string.default_font_value);
 
 		update(context);
+	}
+
+	// Sensors used to default to Normal (5 readings a second), which made
+	// motion shaders move in steps; the default is now Game (50). Move a
+	// setting still at the old default over, once.
+	private void migrateSensorDelay() {
+		if (preferences.getBoolean(SENSOR_DELAY_GAME_DEFAULT, false)) {
+			return;
+		}
+		var editor = preferences.edit()
+				.putBoolean(SENSOR_DELAY_GAME_DEFAULT, true);
+		if ("Normal".equals(preferences.getString(SENSOR_DELAY, null))) {
+			editor.putString(SENSOR_DELAY, "Game");
+		}
+		editor.apply();
 	}
 
 	public SharedPreferences getSharedPreferences() {

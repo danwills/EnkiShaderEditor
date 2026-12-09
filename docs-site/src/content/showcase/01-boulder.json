@@ -1,0 +1,13 @@
+{
+  "order": 1,
+  "name": "Floating Boulder",
+  "desc": "A mossy boulder hanging over the clouds, with thin-film glints on its facets and a spectral lens flare. Drag to turn it.",
+  "tags": [
+    "touch",
+    "buffers"
+  ],
+  "poster": "media/made-boulder.webp",
+  "video": "media/made-boulder.webm",
+  "widePoster": "media/made-boulder-wide.webp",
+  "wideVideo": "media/made-boulder-wide.webm"
+}

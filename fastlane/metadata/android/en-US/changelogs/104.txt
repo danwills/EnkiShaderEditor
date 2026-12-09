@@ -1,0 +1,3 @@
+* A sample for every sensor: Light Meter, Barometer, Proximity, Gyroscope, Shake, Compass, Rotation Vector, Microphone Level and Audio Spectrum
+* Sensors read 50 times a second by default instead of 5, so motion shaders move smoothly
+* Fix a typo in the Orientation sample

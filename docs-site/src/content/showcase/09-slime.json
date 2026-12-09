@@ -1,0 +1,12 @@
+{
+  "order": 9,
+  "name": "Slime Cartographer",
+  "desc": "A Physarum colony of up to three species, growing veins and networks across its world.",
+  "tags": [
+    "touch",
+    "buffers"
+  ],
+  "poster": "media/made-slime.webp",
+  "video": "media/made-slime.webm",
+  "position": "top"
+}

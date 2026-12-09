@@ -1133,3 +1133,96 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 
 - **"can we make sure that the latest apk is available on the landing page please?"** (Play Console process started, "apk will have to do for now".) It wasn't: the live page still offered 2.36.4 (95). Replaced it with the 2.38.4 (102) release APK (same signing certificate, checked with apksigner), updated the download page (size, date, SHA-256) and the landing card; cherry-picked onto master, deployed, and checked the live page and the downloaded APK's SHA-256.
 - **"yeah go on and do that please"** (cut a release with the changes since 102). Release 2.38.5 (103): bigger capture buffers on phones with more memory, the Record Screen leak fix, tree view newest-shader groups, Build Shader Pack newest-of-series. CHANGELOG, Play notes (en-US 103.txt), version bump; lint unchanged; signed bundle and APK in `~/dev/shaderEditor/release/enki-2.38.5-103.*` (release certificate checked); the landing page offers the 2.38.5 APK.
+- **"can you format some release notes so I can paste please" / "nice! uploaded now"** - gave Play-ready notes (`<en-US>` tags, plain bullets); Dan uploaded 2.38.5 (103) to Play.
+
+## 2026-12-04
+
+- **"solid! wrap up for today now please"** - wrapped up: all committed and pushed, notes saved, nothing running. Open: Play review of 2.38.5 (and the mic declaration), Boulder Field next steps (closer passes), 12 "Field bench" shaders to delete in the app.
+- **"I am planning to spin off the UltraRestArea into a special build of UltraIterator... I'll still use all the packaging stuff we've built though, and I might need some assistance with making some good shader-bundles soon."** Noted the plan; summarised what the URA flavour and the pack tooling are, for the move.
+- **"work towards an easier way to curate and bundle... RDUI's web-review-and-rate thingy works really well... you did have a working desktop-harness?"** Built ~/dev/shaderEditor/curate: clip.py renders every library shader to an 8 s clip headless (classic + multipass, steps, backbuffer, a scripted finger for touch-seeded sims), review.mjs is a rate/note/bundle-tag page on 127.0.0.1:5190, bundle.py turns a bundle into a pack file. Full library run started (2026-11-23 backup).
+- **"phone's free, pull a fresh library"** Pulled shaders.db from Enki debug (no UI; 29 shaders new since the Nov 23 backup, 1 changed) into curate/library.db; queued their clips after the running pass.
+
+### 2026-12-08
+
+- **"a lightweight 2d metaballs renderer... mill about like a lava lamp, but they can also be individually dragged... 1/r glow... random colours per-ball... include colorRemap... 3 nice contrasting but not lurid colours... an attached file would be awesome"** Wrote Lava Metaballs v1 (~/dev/shaderEditor/metaballs): Buffer A keeps 12 balls (heat cycle, drag/fling), Image sums a 1/r glow per colour channel through rgbRemap (teal, apricot, dusty plum). Tuned in headless renders (remap power 4 against the glow floor, even colour leads, hue-keeping tone map, drag tested with a scripted finger); sent the file and a 40 s render.
+- **"can we make all the blobs combine?... blue more of a teal and the yellow more orange, and the purple more of a saturated maroon... bridges are longer, and when a blob is pushed, it softly pushes the others"** Lava Metaballs v2: the shape is now one metaball field over all balls (a smooth bump reaching BRIDGE radii; the 1/r glow kept as a halo), colour from each ball's share via rgbRemap; teal/orange/maroon; wider soft repulsion, 4x from a dragged ball. Sent the file and a render.
+- "Hmm yeah the glow all gets cut off now" (on v2): Lava Metaballs v3 - outside the surface the
+  metaball field now fades out as a glow hugging the blobs (EDGE_GLOW 0.45, EDGE_POW 1.0), with
+  the 1/r haze's FLOOR lowered to 1.2. Sent as files; ~8 ms/frame on the desktop.
+- "I really don't want this double-existence for each ball.. an isosurface a bit tighter... solid
+  inside with a 1/r glow": Lava Metaballs v4 - one inverse-square field (eased out at 8 radii):
+  solid colour inside its surface (a lone ball's at 0.85 r, TIGHT), and outside the field's square
+  root as a 1/r glow from the surface (GLOW 0.45). Sent as files.
+- "Pearler! ... more blobs.. slight repulsion if they get too close.. more 'viscosity'... heat-up-and-
+  rise... slight glow indication... any blob in the lower half heating, really low heating much faster
+  (but all smooth!)": Lava Metaballs v5 - 20 balls, a firmer push when closer than 0.8 radii, nearby
+  balls pull each other's velocity together (VISCOSITY), speeds ease off towards MAX_SPEED; the lower
+  half heats gently with a fast BOTTOM_HEAT zone, the upper half cools (more at the top); hot balls
+  glow brighter and warmer. Sent as files; ~8.5 ms/frame on the desktop.
+- "biggest blobs much bigger (5x?)... sqr(rand)... viscosity up heaps... gently attract in an annulus,
+  repel when too close": Lava Metaballs v6 - 16 balls, radius 0.025 + 0.095*rand^2 (5x would cover
+  the screen); forces and viscosity weighted by mass (r^2); repel inside SPACING 1.1 radii-sum, gentle
+  pull out to ATTRACT_REACH 1.8 (ATTRACT 0.02: 0.05+ glued everything into one lump); VISCOSITY 5
+  between overlapping balls (VISC_REACH 1.15, weight capped). Sent as files.
+- "dragged blobs to have more effect on their neighbours, swirling where pushed fast too maybe we
+  could add a low-res Schrodinger's smoke fluid to drive the blob motion?": Lava Metaballs v7 -
+  ISF (Chern et al. 2016) on a 32x64 grid in Buffer B (symplectic substeps, Neumann walls), C/D
+  ping-pong Jacobi for the pressure, ///steps:16 (balls move on step 0, 6 fluid steps, 16 Jacobi
+  iterations, gauge on the last). Prototyped in numpy first (metaballs/isf/proto.py): only a hard
+  phase pin on a fast-moving ball sheds vortices (gradient/weak forcing is projected away), so held
+  and flung balls stir it and the fluid pushes every ball along. Ball state moved to a ///scale:0.1
+  Buffer A (render size from touch/mouse). Sent as files; phone speed untested.
+
+## 2026-12-09
+
+- **Landing page of his own.** Dan: the docs site "still felt a bit too derived from Markus' one … and the main
+  screenshot isn't even one of my shaders". Redrew it: warm palette and new type (Bricolage Grotesque, IBM Plex);
+  a hero over a drifting wall of his shader clips ("Shaders you can wander around in."); a new Made in Enki
+  showcase (15 of his shaders, clips from curate, a landscape Floating Boulder render for the lead card); What
+  Enki adds in place of the upstream feature tour (gallery of Markus-era screenshots dropped); restyled
+  examples, FAQ and download; an og-image. On UltraRestArea only, served on the LAN for him to look at; he also
+  wants clips of code scrolling past in the editor (needs the phone).
+- **Code scrolling clips.** Dan: "Let's also make some gifs of code scrolling past in the editor." Once he was on
+  the LAN, recorded the editor scrolling over Neon Relics v8 and Lava Metaballs v7 on the phone (screenrecord +
+  slow swipes; Marble Gauntlet and Outback were too blocky at their 1/16 quality). Lava Metaballs v7 is now on
+  the phone (1350): 25-37 fps at 1/4 with the editor open. The clips sit beside "Built for big shaders" as
+  WebM; the GIFs went to Dan as files. The README's three Markus-era screenshots are replaced by new stills.
+- **"Costly", not "slow".** Dan: instead of "shaders that are slow", say "that are costly", so it's clear the work
+  is worth it. Changed in the What Enki adds intro.
+- **"Expensive shaders stay smooth".** Dan, likewise for the first feature's title (was "Slow shaders stay smooth").
+- **No overselling.** Dan: "Expensive shaders stay smooth" sounds like a speed-up, when it only keeps the UI from
+  being swamped; rephrase, and check everything for hype. Now "Expensive shaders don't lock up the phone" (same
+  speed, the phone stays responsive). Also toned down the hero ("keeps up when shaders get big" and "thousands of
+  steps" are gone), captures (8x screen or 8K presets, can take a while), Adjust Defines (number, vector and colour
+  defines only), state through resolution changes (pixel-row state only), hotkeys, two showcase lines and the
+  meta and download-page descriptions.
+- **Sensors counted, and listed.** Dan: count them to verify the "10 sensors", maybe count audio, and list them.
+  The app reads 9 hardware sensors (accelerometer, gravity, linear acceleration, gyroscope, rotation vector,
+  magnetic field, light, pressure, proximity; orientation is derived from gravity and the magnetic field), plus the
+  microphone, which upstream had too. The chip now says "9 sensors and the microphone", and a new "What a shader
+  can read" list under What Enki adds gives every input with its uniforms, tagging the ones Enki added.
+- **A sample for every sensor.** Dan: check there's a sample for all sensors; then "please go ahead and I'll test
+  them". Only gravity and orientation had one. Added nine samples, each with its live reading printed in the
+  built-in font: Light Meter (`light`), Barometer (`pressure`, a thin hand once round per hPa), Proximity,
+  Gyroscope, Shake (`linear`), Compass (`magnetic`), Rotation Vector (a world-fixed cube), Microphone Level
+  (`micAmplitude` in dB) and Audio Spectrum (`audioSpectrum`). Rendered headless with fake readings to check, and
+  for their thumbnails; strings in all five languages; lint 49. Generated from ~/dev/shaderEditor/samples-work
+  (bodies/ + readout.glsl, build.py).
+- **Typo, and proximity.** Dan: "orienation" typo (the Orientation sample's old English explanation; fixed), and
+  the Proximity sample doesn't seem to work though the phone should have the sensor. Looking into it.
+  Proximity: the S22's default (app-visible) proximity sensor is Samsung's virtual "Palm Proximity Sensor v2";
+  the real STK33915 sensor needs Samsung's private permission. During Dan's test the palm sensor only ever gave
+  5.00, and it changed only when the phone app was listening (a call), so apps can't see a hand over it. The
+  sample's comment now says some phones (recent Galaxies) do this.
+- **Sensors at 50 a second.** Dan: Rotation Vector looked low-fps - the sensor rate? Yes: Sensor Delay defaulted
+  to Normal (Android's 200 ms, 5 readings a second; seen as samplingPeriod=200000us in dumpsys). The default is
+  now Game (50 a second), and a one-time migration moves settings still at Normal to Game (Dan's moved;
+  installed).
+- **URA has moved (note from the UltraIterator session, at Dan's request).** Ultra Rest Area is now planned as a
+  branded build of UltraIterator with simpler controls plus Enki packs, priced per pack (decided 2026-12-07).
+  Marked docs/ultra-rest-area.md superseded with the new plan; CLAUDE.md still describes the flavour, left for
+  Dan.
+- **Release 2.38.6 and back to master.** Dan: time to merge this branch, then work on main until a change is big
+  enough for a branch (remind him). Released 2.38.6 (104): the sensor samples, 50-a-second sensors and the typo fix;
+  bundle and APK in ~/dev/shaderEditor/release, the site offers the new APK; squashed UltraRestArea to master
+  with the new landing page.

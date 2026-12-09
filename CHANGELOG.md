@@ -1,5 +1,10 @@
 # Change Log
 
+## 2.38.6
+* Add a sample for each sensor that had none: Light Meter, Barometer, Proximity, Gyroscope, Shake, Compass, Rotation Vector, Microphone Level and Audio Spectrum, each with its reading printed on screen
+* Read sensors 50 times a second by default instead of 5, so motion shaders move smoothly (settings still at the old default move over)
+* Fix a typo in the Orientation sample
+
 ## 2.38.5
 * High-res captures of buffer shaders get bigger buffers on phones with more memory, so 4x captures stay sharp
 * Fix a stopped screen recording staying in memory

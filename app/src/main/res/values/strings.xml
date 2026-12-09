@@ -623,13 +623,31 @@
 	<string name="sample_gravity_name">Gravity Sensor</string>
 	<string name="sample_gravity_rationale">How to use the gravity uniform</string>
 	<string name="sample_orientation_name">Orientation</string>
-	<string name="sample_orientation_rationale">How to use the orienation uniform</string>
+	<string name="sample_orientation_rationale">How to use the orientation uniform</string>
 	<string name="sample_swirl_name">Swirl</string>
 	<string name="sample_swirl_rationale">How to distort textures with a swirl pattern</string>
 	<string name="sample_texture_name">Texture</string>
 	<string name="sample_texture_rationale">How to draw textures</string>
 	<string name="sample_touch_name">Touch</string>
 	<string name="sample_touch_rationale">How to process touch input</string>
+	<string name="sample_gyroscope_name">Gyroscope</string>
+	<string name="sample_gyroscope_rationale">The gyroscope uniform: a vector that turns as the phone turns. Turn the phone and watch the dot go round the ball.</string>
+	<string name="sample_light_name">Light Meter</string>
+	<string name="sample_light_rationale">The light uniform: the light level in lux. Cover the sensor by the front camera, or hold the phone up to a lamp.</string>
+	<string name="sample_linear_name">Shake</string>
+	<string name="sample_linear_rationale">The linear uniform: acceleration without gravity. Move the phone sharply or shake it.</string>
+	<string name="sample_magnetic_name">Compass</string>
+	<string name="sample_magnetic_rationale">The magnetic uniform: the magnetic field in μT. Lay the phone flat and N points to magnetic north.</string>
+	<string name="sample_mic_name">Microphone Level</string>
+	<string name="sample_mic_rationale">The micAmplitude uniform: how loud the microphone hears, on a meter in decibels.</string>
+	<string name="sample_pressure_name">Barometer</string>
+	<string name="sample_pressure_rationale">The pressure uniform: air pressure in hPa. The thin hand turns once per hPa, about 8 metres of height.</string>
+	<string name="sample_proximity_name">Proximity</string>
+	<string name="sample_proximity_rationale">The proximity uniform: how close something is to the sensor at the top of the screen. Wave a hand over it.</string>
+	<string name="sample_rotation_vector_name">Rotation Vector</string>
+	<string name="sample_rotation_vector_rationale">The rotationVector uniform: how the phone is turned in the world. Turn the phone to look round a cube that stays put.</string>
+	<string name="sample_spectrum_name">Audio Spectrum</string>
+	<string name="sample_spectrum_rationale">The audioSpectrum texture: the spectrum and sound wave of the microphone or of what the phone is playing.</string>
 
 	<!-- Database -->
 	<string name="default_shader">Default</string>

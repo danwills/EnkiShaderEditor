@@ -1,0 +1,174 @@
+---
+// Everything a shader can read from the phone, grouped, with its uniform names. Checked against
+// ShaderRenderer and BuiltinSensorUniforms; `enki` marks what Enki added to Markus' set.
+type Input = { what: string; uniforms: string[]; enki?: boolean };
+const groups: { title: string; note?: string; inputs: Input[] }[] = [
+	{
+		title: 'Touch',
+		inputs: [
+			{ what: 'Up to 10 fingers', uniforms: ['pointers', 'pointerCount'] },
+			{ what: 'The latest touch and where it began', uniforms: ['touch', 'touchStart', 'mouse'] },
+		],
+	},
+	{
+		title: 'Motion sensors',
+		note: 'Gravity and linear acceleration fall back to the accelerometer on phones without those sensors.',
+		inputs: [
+			{ what: 'Gravity', uniforms: ['gravity'] },
+			{ what: 'Linear acceleration', uniforms: ['linear'] },
+			{ what: 'Gyroscope', uniforms: ['gyroscope'] },
+			{ what: 'Rotation vector', uniforms: ['rotationVector'] },
+			{ what: 'Magnetic field', uniforms: ['magnetic'] },
+			{ what: 'Orientation, from gravity and the magnetic field', uniforms: ['orientation', 'rotationMatrix', 'inclination', 'inclinationMatrix'] },
+		],
+	},
+	{
+		title: 'Surroundings',
+		inputs: [
+			{ what: 'Light level', uniforms: ['light'] },
+			{ what: 'Air pressure', uniforms: ['pressure'] },
+			{ what: 'Proximity', uniforms: ['proximity'] },
+		],
+	},
+	{
+		title: 'Sound',
+		inputs: [
+			{ what: 'Microphone level', uniforms: ['micAmplitude'] },
+			{ what: 'Spectrum of the microphone or the phone\'s own playback', uniforms: ['audioSpectrum'], enki: true },
+			{ what: 'A tracker module as it plays', uniforms: ['moduleTime', 'moduleRow', 'moduleScope'], enki: true },
+		],
+	},
+	{
+		title: 'Camera',
+		inputs: [
+			{ what: 'Back and front camera', uniforms: ['cameraBack', 'cameraFront', 'cameraOrientation'] },
+		],
+	},
+	{
+		title: 'Keyboard and text',
+		inputs: [
+			{ what: 'Keys held and typed', uniforms: ['keyboard', 'typedChar'], enki: true },
+			{ what: 'The shader\'s own source', uniforms: ['sourceText'], enki: true },
+		],
+	},
+	{
+		title: 'The phone',
+		inputs: [
+			{ what: 'Battery and charging', uniforms: ['battery', 'powerConnected'] },
+			{ what: 'Notifications', uniforms: ['notificationCount', 'lastNotificationTime'] },
+			{ what: 'Media volume and night mode', uniforms: ['mediaVolume', 'nightMode'] },
+			{ what: 'Date and time of day', uniforms: ['date', 'daytime'] },
+			{ what: 'Home screen scroll, as a wallpaper', uniforms: ['offset'] },
+		],
+	},
+];
+---
+
+<div class="inputs" id="inputs">
+	<h3 class="inputs-title">What a shader can read</h3>
+	<p class="inputs-desc">
+		Nine of the phone's sensors and the microphone, plus touch, the cameras and more. A sensor is
+		only switched on when the shader reads it.
+	</p>
+	<div class="inputs-grid">
+		{groups.map(g => (
+			<section class="input-group">
+				<h4>{g.title}</h4>
+				<ul>
+					{g.inputs.map(i => (
+						<li>
+							<span class="input-what">
+								{i.what}
+								{i.enki && <span class="input-enki">Enki</span>}
+							</span>
+							<span class="input-uniforms">{i.uniforms.map(u => <code>{u}</code>)}</span>
+						</li>
+					))}
+				</ul>
+				{g.note && <p class="input-note">{g.note}</p>}
+			</section>
+		))}
+	</div>
+</div>
+
+<style>
+	.inputs {
+		margin-top: 4rem;
+	}
+
+	.inputs-title {
+		font-size: 1.6rem;
+		margin-bottom: 0.6rem;
+	}
+
+	.inputs-desc {
+		color: var(--text-secondary);
+		max-width: 640px;
+		margin-bottom: 2rem;
+	}
+
+	.inputs-grid {
+		columns: 3 280px;
+		column-gap: 2.5rem;
+	}
+
+	.input-group {
+		break-inside: avoid;
+		margin-bottom: 2rem;
+	}
+
+	.input-group h4 {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--accent);
+		margin-bottom: 0.6rem;
+	}
+
+	.input-group ul {
+		list-style: none;
+	}
+
+	.input-group li {
+		padding: 0.5rem 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.input-what {
+		display: block;
+		font-size: 0.92rem;
+		color: var(--text-primary);
+	}
+
+	.input-enki {
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+		color: var(--accent);
+		border: 1px solid rgba(var(--accent-rgb), 0.4);
+		border-radius: var(--radius-xl);
+		padding: 0 0.4rem;
+		margin-left: 0.4rem;
+		vertical-align: 0.1em;
+	}
+
+	.input-uniforms {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.6rem;
+		margin-top: 0.15rem;
+	}
+
+	.input-uniforms code {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--text-muted);
+	}
+
+	.input-note {
+		font-size: 0.8rem;
+		color: var(--text-muted);
+		margin-top: 0.5rem;
+	}
+</style>
