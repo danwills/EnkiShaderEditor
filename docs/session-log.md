@@ -1208,3 +1208,5 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   (`micAmplitude` in dB) and Audio Spectrum (`audioSpectrum`). Rendered headless with fake readings to check, and
   for their thumbnails; strings in all five languages; lint 49. Generated from ~/dev/shaderEditor/samples-work
   (bodies/ + readout.glsl, build.py).
+- **Typo, and proximity.** Dan: "orienation" typo (the Orientation sample's old English explanation; fixed), and
+  the Proximity sample doesn't seem to work though the phone should have the sensor. Looking into it.
