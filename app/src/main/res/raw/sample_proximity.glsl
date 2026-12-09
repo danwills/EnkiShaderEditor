@@ -2,7 +2,10 @@
 // sensor, in centimetres - it's what turns the screen off during a call,
 // and sits near the top of the screen. Wave a hand over it. Many phones
 // can only tell near from far: they give 0 when something covers the
-// sensor, and their furthest reading (often 5 cm) otherwise.
+// sensor, and their furthest reading (often 5 cm) otherwise. Some give
+// apps a sensor that only changes during calls (recent Samsung Galaxy
+// phones, for one), so this stays at its furthest; covering the sensor
+// still shows on the Light Meter sample.
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else

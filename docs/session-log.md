@@ -1210,3 +1210,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   (bodies/ + readout.glsl, build.py).
 - **Typo, and proximity.** Dan: "orienation" typo (the Orientation sample's old English explanation; fixed), and
   the Proximity sample doesn't seem to work though the phone should have the sensor. Looking into it.
+  Proximity: the S22's default (app-visible) proximity sensor is Samsung's virtual "Palm Proximity Sensor v2";
+  the real STK33915 sensor needs Samsung's private permission. During Dan's test the palm sensor only ever gave
+  5.00, and it changed only when the phone app was listening (a call), so apps can't see a hand over it. The
+  sample's comment now says some phones (recent Galaxies) do this.
