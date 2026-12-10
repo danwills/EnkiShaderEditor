@@ -1237,3 +1237,5 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   text); flagged the Nova ports (Ultra Fractal formula?) and the erosion filter (runevision technique?) as unsure
   origin, plus the permissive snippets (Ashima noise, hsv2rgb) that need credits.
 - **Play notes and upload.** Gave Dan the 2.38.6 "What's new" text (changelogs/104.txt); he uploaded 2.38.6 to Play.
+- **Wrap-up.** Notes saved for next time: the spike export and its origin flags, and the sensor samples still awaiting
+  feedback.
