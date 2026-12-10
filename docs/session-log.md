@@ -1228,3 +1228,11 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   with the new landing page.
 - **Wrap-up.** Dan: remind him about the Play upload in the morning. Left a reminder in Claude's memory for the
   next session (upload enki-2.38.6-104.aab; ask how the sensor samples went).
+
+## 2026-12-10
+
+- **Morning reminder** (asked for last night): upload enki-2.38.6-104.aab to Play; asked how the sensor samples went.
+- **Spike export for UltraIterator** (asked via the uprLib session, for Dan): exported 30 of the 31 "yes" picks as
+  single-pass .frag files to ~/dev/shaderEditor/curate/spike_export/; skipped AltTest (needs font and scroller
+  text); flagged the Nova ports (Ultra Fractal formula?) and the erosion filter (runevision technique?) as unsure
+  origin, plus the permissive snippets (Ashima noise, hsv2rgb) that need credits.
