@@ -1253,3 +1253,8 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - **FGS declaration.** Dan: no new permissions were asked for on upload, should it be automatic? Yes: 2.38.6 adds
   none (unchanged since 2.38.4, whose one-off mic FGS declaration he did around 2026-11-30); can confirm under App
   content. Reminder dropped.
+- **Bottled Weather.** Dan: a shader idea using lots of uniforms together, "open slather". Pitched a jar of bog
+  held in the hand, then built v1 in ~/dev/shaderEditor/bottled: gravity slosh, shake, the real sun from
+  rotationVector + daytime, bioluminescence from light, pressure and breath fogging the glass, blobs pulsing to the
+  audio, battery as the water level, fingers to drag and wipe. Renders headless (clip.py gained --sensors and a
+  vec3 daytime); not on the phone yet.
