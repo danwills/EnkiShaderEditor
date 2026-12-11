@@ -1250,3 +1250,6 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - **Nova and erosion credits.** Dan: Nova is probably Damien's, and the erosion is heavily inspired by Rune's; add
   attribution. Credited Damien M. Jones (and Paul Derbyshire for the Nova fractal) in the 3 NovaMouse exports and
   runevision in ErosionNoiseRenderTest; told uprlib-20.
+- **FGS declaration.** Dan: no new permissions were asked for on upload, should it be automatic? Yes: 2.38.6 adds
+  none (unchanged since 2.38.4, whose one-off mic FGS declaration he did around 2026-11-30); can confirm under App
+  content. Reminder dropped.
