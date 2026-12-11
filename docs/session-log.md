@@ -1239,3 +1239,11 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - **Play notes and upload.** Gave Dan the 2.38.6 "What's new" text (changelogs/104.txt); he uploaded 2.38.6 to Play.
 - **Wrap-up.** Notes saved for next time: the spike export and its origin flags, and the sensor samples still awaiting
   feedback.
+
+## 2026-12-11
+
+- **Credits for the spike export.** Dan: Rotation Vector and Compass "work great now"; add attribution for the
+  gradient noise and the simplex noise, and which picks might not be ours? Added "// Credits:" headers to 21 exported
+  .frag files (Ashima/Gustavson simplex noise, Hocevar rgb2hsv/hsv2rgb, Jimenez interleaved gradient noise) and told
+  the uprLib session. The only origin questions: the NovaMouse shaders (an Ultra Fractal Nova formula port) and
+  ErosionNoiseRenderTest (runevision's Phacelle erosion idea).
