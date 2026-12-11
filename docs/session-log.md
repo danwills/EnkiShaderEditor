@@ -1247,3 +1247,6 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   .frag files (Ashima/Gustavson simplex noise, Hocevar rgb2hsv/hsv2rgb, Jimenez interleaved gradient noise) and told
   the uprLib session. The only origin questions: the NovaMouse shaders (an Ultra Fractal Nova formula port) and
   ErosionNoiseRenderTest (runevision's Phacelle erosion idea).
+- **Nova and erosion credits.** Dan: Nova is probably Damien's, and the erosion is heavily inspired by Rune's; add
+  attribution. Credited Damien M. Jones (and Paul Derbyshire for the Nova fractal) in the 3 NovaMouse exports and
+  runevision in ErosionNoiseRenderTest; told uprlib-20.
