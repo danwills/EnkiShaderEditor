@@ -1258,3 +1258,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   rotationVector + daytime, bioluminescence from light, pressure and breath fogging the glass, blobs pulsing to the
   audio, battery as the water level, fingers to drag and wipe. Renders headless (clip.py gained --sensors and a
   vec3 daytime); not on the phone yet.
+- **Bottled Weather on the phone.** v1 had no bog there (Enki clears new buffers opaque black, so the bake check on
+  alpha passed at once) and read a permanent storm (the phone reads ~977 hPa locally). v2 fixed both (weather now
+  relative to the first reading, or PRESSURE_HOME); v3 soft-edges the blobs. v3 runs at 51.5 fps fullscreen at 1/4.
+  clip.py now starts buffers black like Enki.
