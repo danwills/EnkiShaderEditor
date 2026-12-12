@@ -1269,3 +1269,4 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   v4 makes the jar stand on a table in the room, turned to face you at the start, with the phone as a window onto
   it: the eye orbits it with rotationVector (look in from above with the phone flat). HELD 1 keeps the old mode.
   Rendered headless (orbit scene); sent to Dan, not yet on the phone.
+- Dan on v4: "Yeah that works great! Thanks".
