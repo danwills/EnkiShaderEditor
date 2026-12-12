@@ -1262,3 +1262,10 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   alpha passed at once) and read a permanent storm (the phone reads ~977 hPa locally). v2 fixed both (weather now
   relative to the first reading, or PRESSURE_HOME); v3 soft-edges the blobs. v3 runs at 51.5 fps fullscreen at 1/4.
   clip.py now starts buffers black like Enki.
+
+## 2026-12-12
+
+- **Bottled Weather v4.** Dan: is it meant to rotate like the rotation sample? "I think that would be pretty cool!"
+  v4 makes the jar stand on a table in the room, turned to face you at the start, with the phone as a window onto
+  it: the eye orbits it with rotationVector (look in from above with the phone flat). HELD 1 keeps the old mode.
+  Rendered headless (orbit scene); sent to Dan, not yet on the phone.
