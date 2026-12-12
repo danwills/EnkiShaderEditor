@@ -1270,3 +1270,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   it: the eye orbits it with rotationVector (look in from above with the phone flat). HELD 1 keeps the old mode.
   Rendered headless (orbit scene); sent to Dan, not yet on the phone.
 - Dan on v4: "Yeah that works great! Thanks".
+- **Bottled Weather v5.** Dan: go ahead with bubbles, drops and caustics, but simplify the caustics (Spectral
+  Caustics runs under 10 fps even at 1/16). v5: caustics from a few analytic waves (one step instead of a solver,
+  colour-fringed), thin-film bubbles rising from a pale silt bed, and drops that run down fogged glass leaving
+  clear trails. Desktop only, sent to Dan.
