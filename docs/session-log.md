@@ -1274,3 +1274,4 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   Caustics runs under 10 fps even at 1/16). v5: caustics from a few analytic waves (one step instead of a solver,
   colour-fringed), thin-film bubbles rising from a pale silt bed, and drops that run down fogged glass leaving
   clear trails. Desktop only, sent to Dan.
+- "pack up for today": notes saved (v5 to go on the phone next time, then fps and tuning), log pushed.
