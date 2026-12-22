@@ -1275,3 +1275,9 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   colour-fringed), thin-film bubbles rising from a pale silt bed, and drops that run down fogged glass leaving
   clear trails. Desktop only, sent to Dan.
 - "pack up for today": notes saved (v5 to go on the phone next time, then fps and tuning), log pushed.
+
+## 2026-12-22
+
+- "any loose ends in the app? (bottled was great btw)": listed them. Main ones: most of audio-and-shows (tracker,
+  modules, packs, show timeline, Save Buffer as Texture) is still untested on the phone; mic samples unreported;
+  upstream Shader Editor DB import untested; the progressive "back to full frame sooner" tweak; stale branches.
