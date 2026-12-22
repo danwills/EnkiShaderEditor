@@ -1281,3 +1281,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - "any loose ends in the app? (bottled was great btw)": listed them. Main ones: most of audio-and-shows (tracker,
   modules, packs, show timeline, Save Buffer as Texture) is still untested on the phone; mic samples unreported;
   upstream Shader Editor DB import untested; the progressive "back to full frame sooner" tweak; stale branches.
+
+## 2026-12-23
+
+- "about to exit again": loose-ends list saved to notes for next time.
