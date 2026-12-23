@@ -1285,3 +1285,5 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 ## 2026-12-23
 
 - "about to exit again": loose-ends list saved to notes for next time.
+- At the office, no adb: "could still test some of those things". Gave a numbered hand-test checklist (audio-and-shows
+  items, sensor samples, Bottled v5 from the sent file).
