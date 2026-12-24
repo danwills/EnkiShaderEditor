@@ -1298,3 +1298,6 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Sync test, with no magically growing pumpkins: the train's shadow hides everything but a shaft of sun through
   the gap between carriages, mid-view. Posts on kicks, pumpkins on snares, gourds on the low percussion; the notes and
   pumpkins are textures; render.py renders exact song times with the audio. 48 s clip sent.
+- Fleur v2, after Dan asked to catch every nuance: sun from the left with a second echo gap (lights everything a
+  beat later), a pumpkin vine with a leaf for each chord-riff voice, pumpkins up on rusty drums when the bass is high,
+  and a wavy fence with gaps. 48 s clip sent; junk, flowers, glints and Outback plants are next.
