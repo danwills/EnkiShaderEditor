@@ -1301,3 +1301,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Fleur v2, after Dan asked to catch every nuance: sun from the left with a second echo gap (lights everything a
   beat later), a pumpkin vine with a leaf for each chord-riff voice, pumpkins up on rusty drums when the bass is high,
   and a wavy fence with gaps. 48 s clip sent; junk, flowers, glints and Outback plants are next.
+- Fleur v3 (Dan: flowers for the brightest melody moments, more heights, specular flashes for the lead, trellis,
+  road edge and spinifex, a tree's shadow and oncoming traffic): we're in a truck at the road's edge now; melody
+  pumpkins hung on a broken trellis or the fence as high as the note; car doors, hubcaps and tin aimed to flash the
+  sun at the camera on the lead's notes; flowers on melody peaks; gum and traffic shadows. Whole-song render sent.
