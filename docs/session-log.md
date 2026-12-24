@@ -1322,3 +1322,8 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   arpeggio effect on the trellis baked into which laths are pale (not changing live), green fuzzy grass, a camera
   that looks around more and sometimes gets right in among the pumpkins, nothing in view during the break, and
   (mid-turn) a much sparser end with just the ground and the vine. All done; full render sent.
+- Fleur v7: Dan ("nice!") asked for no fence at the end and in generally quiet bits; a camera that moves like a
+  physical thing, maybe on an arm on the truck, rather than cutting to zoomed views; and for the light shafts not to
+  vanish near the end. Fence (and trellis where quietest) baked away in the quiet bits; camera now a crane arm on
+  the truck moving between poses like a damped spring; the passing-traffic shadow that hid the shafts at 100.9 s
+  removed. Full render sent.
