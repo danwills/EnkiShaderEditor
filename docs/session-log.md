@@ -1305,3 +1305,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   road edge and spinifex, a tree's shadow and oncoming traffic): we're in a truck at the road's edge now; melody
   pumpkins hung on a broken trellis or the fence as high as the note; car doors, hubcaps and tin aimed to flash the
   sun at the camera on the lead's notes; flowers on melody peaks; gum and traffic shadows. Whole-song render sent.
+- Fleur v4: Dan asked for vines connecting every pumpkin and leaf, proper orientations, arpeggio direction on the
+  trellis, a subtle beat glow, darker spikier spinifex, the road edge, guide posts and power lines, and a Nullarbor
+  distance. Moved placement to a bake (fleur/scene.py): it places everything from the song, turns each pumpkin to its
+  stalk, grows the vine to reach it all, and bakes a texture the shader looks things up in by position.
