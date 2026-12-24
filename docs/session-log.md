@@ -1318,3 +1318,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   pointing every way; the bass colouring the lit ground and swelling the vine and pumpkins; a thicker, branching
   vine; and a galvanised fence rusting low down. All done in fleur/scene.py + fleur_v5_src.glsl, plus soft shadows
   on the ground; full render sent.
+- Fleur v6: Dan asked for glints at each thing's own note, 3D leaves varying more in size, fewer mirrors, the
+  arpeggio effect on the trellis baked into which laths are pale (not changing live), green fuzzy grass, a camera
+  that looks around more and sometimes gets right in among the pumpkins, nothing in view during the break, and
+  (mid-turn) a much sparser end with just the ground and the vine. All done; full render sent.
