@@ -1309,3 +1309,12 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   trellis, a subtle beat glow, darker spikier spinifex, the road edge, guide posts and power lines, and a Nullarbor
   distance. Moved placement to a bake (fleur/scene.py): it places everything from the song, turns each pumpkin to its
   stalk, grows the vine to reach it all, and bakes a texture the shader looks things up in by position.
+
+## 2026-12-25
+
+- Fleur v5: Dan ("flipping amazing work!") asked for the visuals to fade with the track to bare vine and a flower or
+  two; a moving camera that keeps the glow timing; grass, rocks and gravel; arpeggio glints on pumpkins in their
+  colour and a red glow on the guide posts; a ridged bed instead of drums; cone-shaped flowers along the vine
+  pointing every way; the bass colouring the lit ground and swelling the vine and pumpkins; a thicker, branching
+  vine; and a galvanised fence rusting low down. All done in fleur/scene.py + fleur_v5_src.glsl, plus soft shadows
+  on the ground; full render sent.
