@@ -1293,3 +1293,5 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Idea: a videoclip shader for Radix's "ma petite fleur" (fleur.xm), Star Guitar style: a rusty corrugated fence
   with pumpkins on the beat, from Outback Window, slow (render) and fast (realtime) versions. Parsed the XM into a
   note timeline (~/dev/shaderEditor/fleur, xmevents.py), mapped the song, and proposed a plan.
+- Make it a test of packs carrying the XM, shader and textures; can the sharetextures pumpkin scans go in? Baked all 7
+  into small lat-long radius+colour maps (fleur/pumpkins/bake.py, one 514 KB atlas) and previewed them.
