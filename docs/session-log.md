@@ -1295,3 +1295,6 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   note timeline (~/dev/shaderEditor/fleur, xmevents.py), mapped the song, and proposed a plan.
 - Make it a test of packs carrying the XM, shader and textures; can the sharetextures pumpkin scans go in? Baked all 7
   into small lat-long radius+colour maps (fleur/pumpkins/bake.py, one 514 KB atlas) and previewed them.
+- Sync test, with no magically growing pumpkins: the train's shadow hides everything but a shaft of sun through
+  the gap between carriages, mid-view. Posts on kicks, pumpkins on snares, gourds on the low percussion; the notes and
+  pumpkins are textures; render.py renders exact song times with the audio. 48 s clip sent.
