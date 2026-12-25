@@ -1361,3 +1361,6 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   lane no longer restarts playback. Dan: "make it possible to open any track from there easily": an Open track…
   dialog browses ~/ziqq/Mods (starting at the song's folder, with a search over all folders) and scans + analyses a
   new module into songs/ on the spot (~15 s, with progress). Tried with Croaker's HALOO.S3M.
+- Extractor layout: meter names on their own row with S/M beneath; the cube was drawn inside-out (back faces kept) -
+  now culled by facing the eye, lit from above, and smaller; Mixer, Channels and Playground are full-width sections
+  (mixer strips and channel cards flow in columns).
