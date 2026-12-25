@@ -1372,3 +1372,4 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   Dan's "bright 6.2 barely brighter": the face lightness was capped (already hit at 0.8) and amounts only applied on
   Enter/blur. Brightness is now an exposure (tone-mapped, whitening and glowing when hot, no ceiling) and amounts
   apply as you type.
+- Playground moved up, straight after the timeline graphs (before the mixer).
