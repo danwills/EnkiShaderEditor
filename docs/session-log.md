@@ -1391,3 +1391,6 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   before the mix, and features() read past their end; stems are now padded with silence to the song's length
   (BASIN analyses fine). Also found in the server log: modplay died on "invalid instrument" when the page, switching
   songs, sent the new song's mutes to the old song's player; it now logs and ignores numbers a module hasn't got.
+- Dan: no cube in the playground. Couldn't reproduce in Chrome on any song (no bad channel values); found that a
+  half-typed amount ('-', '.') made the spin angle NaN for good, hiding the cube until reload. Bad values now count
+  as 0 and the spin recovers. Asked Dan to say if it's still missing (song, browser).
