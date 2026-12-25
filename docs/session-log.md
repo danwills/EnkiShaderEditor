@@ -1420,3 +1420,5 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   they grey whenever anything is muted or soloed (others when everything they're drawn from is silenced). One-graph
   mode now fills every curve, each fill fainter the more curves there are, outlines on top, the selected one strong.
 - Solo greying now also dims the timeline lanes (and the curves in one-graph mode), using the same rule as the meters.
+- Hovering a meter bar now shows the channel told in words from its recipe (e.g. "kick: hits of the kick instruments
+  (1, 10, 11, 12, 30), dying away over 180 ms"; "mid: the energy at 640 Hz–2.6 kHz of the whole mix, followed…").
