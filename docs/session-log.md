@@ -1353,3 +1353,6 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Extractor tweaks Dan asked for: a spinner while loading (with MB progress), ctrl+wheel to zoom so the plain wheel
   scrolls the page past the timeline (shift+wheel pans), the channel meters moved to the top above the timeline,
   and clicks on lanes now only pick the channel - only a drag of 8+ px scrubs (the top strip still jumps on a click).
+- Dan: stuck on "starting the player". The paused player sent nothing, so the stream never got going (and players
+  of closed pages lingered: four were found and killed). modplay now sends an empty packet every half second while
+  paused, so the stream starts at once and a closed page ends its player; the page no longer waits on it to load.
