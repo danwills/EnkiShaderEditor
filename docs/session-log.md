@@ -1367,3 +1367,8 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Dan: why are bass/bassPitch greyed out? No instrument was guessed bass: the guess went by note numbers, which
   hang on the sample's tuning (COWMAN's bass, ins 28, is written at 81-90 but is the deepest sound in the song).
   analyze.py now also calls a deep-sounding melodic instrument bass; reanalysed COWMAN (ins 28) and HALOO (ins 22).
+- Playground: live previews - each row shows its driving channel's last 3 s/next 1 s and what the cube gets
+  (value × amount), and the channel picker is now a popup listing every channel with its signal moving live.
+  Dan's "bright 6.2 barely brighter": the face lightness was capped (already hit at 0.8) and amounts only applied on
+  Enter/blur. Brightness is now an exposure (tone-mapped, whitening and glowing when hot, no ceiling) and amounts
+  apply as you type.
