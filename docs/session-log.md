@@ -1416,3 +1416,6 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   and hovering pre-highlights bar, lane and card with the name dimmed; spin turns both ways (amount × (2·value^power − 1));
   the tracker view fits the page width for any number of channels, showing less per column as they narrow (down to
   marks when there's no room for text).
+- Greying fix: meters drawn from the whole mix (or every instrument) didn't grey - they can't follow a solo, so now
+  they grey whenever anything is muted or soloed (others when everything they're drawn from is silenced). One-graph
+  mode now fills every curve, each fill fainter the more curves there are, outlines on top, the selected one strong.
