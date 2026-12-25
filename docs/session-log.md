@@ -1338,3 +1338,9 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   of a take; and noted a later tool turning mod/audio files into animation channels. Channels hooked to light
   flare/jolt, glow/warmth and sparkle (taps snapped to rows); five country phases (grassy, tussock, rocky gibber,
   lush, salt crust); recorder got grab-to-record, Backspace take-back and Rec by the pad; the tool noted in memory.
+- Channel extractor: Dan asked to try another mod (Croaker's COWMAN.IT) and build up channels from it: all notes of
+  an instrument across channels as a baseline, combined with the instrument's actual sound, with band-limiting,
+  envelope/trigger and smoothing; plus 'character' channels extracted from the mod; an extractor that takes any
+  track and gives a known set of channels; and the web UI as the way to author extractors. Started
+  ~/dev/shaderEditor/channels: modscan.cpp (libopenmpt scan + per-instrument stems), analyze.py (features, notes,
+  role guesses), serve.py + index.html (authoring UI with a default kit of 17 channels). Fleur v8 render sent.
