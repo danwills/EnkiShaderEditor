@@ -1419,3 +1419,4 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Greying fix: meters drawn from the whole mix (or every instrument) didn't grey - they can't follow a solo, so now
   they grey whenever anything is muted or soloed (others when everything they're drawn from is silenced). One-graph
   mode now fills every curve, each fill fainter the more curves there are, outlines on top, the selected one strong.
+- Solo greying now also dims the timeline lanes (and the curves in one-graph mode), using the same rule as the meters.
