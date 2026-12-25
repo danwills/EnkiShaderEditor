@@ -1344,3 +1344,9 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   track and gives a known set of channels; and the web UI as the way to author extractors. Started
   ~/dev/shaderEditor/channels: modscan.cpp (libopenmpt scan + per-instrument stems), analyze.py (features, notes,
   role guesses), serve.py + index.html (authoring UI with a default kit of 17 channels). Fleur v8 render sent.
+- Channel extractor, round 2: Dan asked for zoom round the playhead and continuous scrolling, meters for the derived
+  channels with on/off toggles, solo/mute by tracker channel and by instrument with levels to see, groups of
+  instruments/channels for building channels, a playground (a cube driven by channels), and plenty of metadata
+  kept throughout. Added modplay.cpp (libopenmpt live player streaming audio + positions + channel VUs to the page,
+  with live mutes), the mixer with meters/M/S/groups, channel meters, the cube playground, ch:/group: selections,
+  and full metadata in scan/analysis/channels.json. He also mused on shifting from tasks to meta-tasks.
