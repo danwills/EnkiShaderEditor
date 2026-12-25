@@ -1350,3 +1350,6 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   kept throughout. Added modplay.cpp (libopenmpt live player streaming audio + positions + channel VUs to the page,
   with live mutes), the mixer with meters/M/S/groups, channel meters, the cube playground, ch:/group: selections,
   and full metadata in scan/analysis/channels.json. He also mused on shifting from tasks to meta-tasks.
+- Extractor tweaks Dan asked for: a spinner while loading (with MB progress), ctrl+wheel to zoom so the plain wheel
+  scrolls the page past the timeline (shift+wheel pans), the channel meters moved to the top above the timeline,
+  and clicks on lanes now only pick the channel - only a drag of 8+ px scrubs (the top strip still jumps on a click).
