@@ -1422,3 +1422,4 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Solo greying now also dims the timeline lanes (and the curves in one-graph mode), using the same rule as the meters.
 - Hovering a meter bar now shows the channel told in words from its recipe (e.g. "kick: hits of the kick instruments
   (1, 10, 11, 12, 30), dying away over 180 ms"; "mid: the energy at 640 Hz–2.6 kHz of the whole mix, followed…").
+- The hover description is locked to one line (cut off with … and shown whole in a tooltip), so nothing below moves.
