@@ -1377,3 +1377,13 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   step now takes a from: 'all' is the player's count as before; any other source counts tracker channels sounding
   with those instruments (or those channels) - its 'all' estimate matches the player's (7.6 vs 7.3 mean on KUSI) -
   and S/M then solo/mute those. Older extractors' steps get new params' defaults on load.
+- Vocals: Dan asked for KUSI's voice samples to be detected and pooled into a vocal channel. analyze.py now measures
+  each instrument's recording for speech (speech-band energy, partly voiced in 60 ms+ stretches, moving pitch,
+  changing timbre, smooth loudness, long enough triggers) or a voice-like name -> role vocal; all 16 of KUSI's
+  vocal instruments found with no false hits in the other songs (+1 in each Mick Rippon song). Kit gained vocal and
+  vocalHit. Also: meters switch on only the channels with something in them for the song (empty lanes say
+  "nothing in this song"); one graph per playground row; the loading screen got two progress bars (whole job and
+  step) with details; the track's title/file/folder shown prominently and in the tab title.
+- Dan: OEDIPE.MOD seemed stuck opening. It wasn't stuck: the new vocal check was slow (2.5 s an instrument, autocorrelating
+  every frame) and the analysis's output was buffered so nothing showed. Now 6x faster (loud frames only) and
+  unbuffered; OEDIPE opened fine.
