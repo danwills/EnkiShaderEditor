@@ -1387,3 +1387,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Dan: OEDIPE.MOD seemed stuck opening. It wasn't stuck: the new vocal check was slow (2.5 s an instrument, autocorrelating
   every frame) and the analysis's output was buffered so nothing showed. Now 6x faster (loud frames only) and
   unbuffered; OEDIPE opened fine.
+- Dan: analyze.py failed for some modules (e.g. enkq_uonn/BASIN.IT). Instruments rendered alone can end ~0.2 s
+  before the mix, and features() read past their end; stems are now padded with silence to the song's length
+  (BASIN analyses fine). Also found in the server log: modplay died on "invalid instrument" when the page, switching
+  songs, sent the new song's mutes to the old song's player; it now logs and ignores numbers a module hasn't got.
