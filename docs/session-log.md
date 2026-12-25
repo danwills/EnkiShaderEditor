@@ -1332,3 +1332,9 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   sliding, to make the beats/notes come through. Camera springs slowed; the strings were edge-on leaves (traceLeaf
   diverging), now checked; fleur/recorder (serve.py + index.html) records tap/slider channels to channels.json, which
   scene.py bakes for the shader (light/glow/shake/push hooked up). Full render sent.
+- Fleur v8: Dan recorded three channels (bass tap, lead slider, lead tap) and asked for the scenery to follow the
+  song's phases (rockier or grassier ground, different things); in the recorder he wanted grabbing the slider to
+  pick up the existing curve and record, a Rec button by the slider and a hotkey, and a smooth take-back of the end
+  of a take; and noted a later tool turning mod/audio files into animation channels. Channels hooked to light
+  flare/jolt, glow/warmth and sparkle (taps snapped to rows); five country phases (grassy, tussock, rocky gibber,
+  lush, salt crust); recorder got grab-to-record, Backspace take-back and Rec by the pad; the tool noted in memory.
