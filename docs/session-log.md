@@ -1373,3 +1373,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   Enter/blur. Brightness is now an exposure (tone-mapped, whitening and glowing when hot, no ceiling) and amounts
   apply as you type.
 - Playground moved up, straight after the timeline graphs (before the mixer).
+- Dan: KUSI's voices meter can't be soloed. It counted every voice in the song (no sources, so greyed). The voices
+  step now takes a from: 'all' is the player's count as before; any other source counts tracker channels sounding
+  with those instruments (or those channels) - its 'all' estimate matches the player's (7.6 vs 7.3 mean on KUSI) -
+  and S/M then solo/mute those. Older extractors' steps get new params' defaults on load.
