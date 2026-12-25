@@ -1356,3 +1356,8 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Dan: stuck on "starting the player". The paused player sent nothing, so the stream never got going (and players
   of closed pages lingered: four were found and killed). modplay now sends an empty packet every half second while
   paused, so the stream starts at once and a closed page ends its player; the page no longer waits on it to load.
+- Extractor: meter toggles moved into a "configure…" dialog (all · none · configure…); tiny S/M under each meter bar
+  solo/mute the instruments and tracker channels that bar is drawn from (greyed when it's the whole mix); clicking a
+  lane no longer restarts playback. Dan: "make it possible to open any track from there easily": an Open track…
+  dialog browses ~/ziqq/Mods (starting at the song's folder, with a search over all folders) and scans + analyses a
+  new module into songs/ on the spot (~15 s, with progress). Tried with Croaker's HALOO.S3M.
