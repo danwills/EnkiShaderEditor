@@ -1364,3 +1364,6 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Extractor layout: meter names on their own row with S/M beneath; the cube was drawn inside-out (back faces kept) -
   now culled by facing the eye, lit from above, and smaller; Mixer, Channels and Playground are full-width sections
   (mixer strips and channel cards flow in columns).
+- Dan: why are bass/bassPitch greyed out? No instrument was guessed bass: the guess went by note numbers, which
+  hang on the sample's tuning (COWMAN's bass, ins 28, is written at 81-90 but is the deepest sound in the song).
+  analyze.py now also calls a deep-sounding melodic instrument bass; reanalysed COWMAN (ins 28) and HALOO (ins 22).
