@@ -1394,3 +1394,20 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Dan: no cube in the playground. Couldn't reproduce in Chrome on any song (no bad channel values); found that a
   half-typed amount ('-', '.') made the spin angle NaN for good, hiding the cube until reload. Bad values now count
   as 0 and the spin recovers. Asked Dan to say if it's still missing (song, browser).
+
+## 2026-12-26
+- Extractor, a long batch from Dan's notes: Space/Up play-pause anywhere (not while typing), Ctrl+Up to the start;
+  while something's soloed everything not heard is greyed (strips and meters, S buttons stay bright); fullscreen
+  button on the cube; a song-text panel (message, instrument and sample names, details); playground controls get a
+  power (amount × value^power); kit goes broad (sub/bass/lowMid/mid/treble/air bands, flux, lowFlux, highFlux, tilt,
+  noise, tom) with a Trim channels… dialog (live graphs, untick the empty ones; trimmed kit channels stay out);
+  a tracker view of the patterns round the playhead (mute/solo by clicking channel numbers); one-graph mode
+  overlaying the metered channels in a tall graph.
+- Drums: 2ND_PM's ride/hat/snare were "arp" because the module plays its drums at many notes. Percussion is now
+  found by sound: rarely pitched and a little noisy -> hat/snare/perc/tom; deep sounding body with a bright click
+  or few pitches -> kick (fixes _quethedral's soft kick, ins 19, and finds TapBassDrum/909/bd etc.); new tom role
+  (few pitches dying away fast; only 4 and 47 in 2ND_PM, Dan says it has heaps - he can tag the rest). SATELL's kicks
+  (2, 6) were found; its bass (ins 1) had been mis-called a tom (toms now capped at 8 pitches). Checked: no
+  multi-sample drum-kit instruments in these files.
+- Dan: will tracks need re-processing? Analyses now carry a version; opening a song analysed by older code
+  re-analyses it first (with progress), and a Re-process button redoes scan + analysis.
