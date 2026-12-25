@@ -1327,3 +1327,8 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   vanish near the end. Fence (and trellis where quietest) baked away in the quiet bits; camera now a crane arm on
   the truck moving between poses like a damped spring; the passing-traffic shadow that hid the shafts at 100.9 s
   removed. Full render sent.
+- Fleur v7 tweaks + channel recorder: Dan ("very nice!") found the camera a bit fast and saw floating green strings
+  above the leaves, and wanted a little web UI that plays the track and records animation channels by tapping or
+  sliding, to make the beats/notes come through. Camera springs slowed; the strings were edge-on leaves (traceLeaf
+  diverging), now checked; fleur/recorder (serve.py + index.html) records tap/slider channels to channels.json, which
+  scene.py bakes for the shader (light/glow/shake/push hooked up). Full render sent.
