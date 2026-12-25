@@ -1411,3 +1411,8 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   multi-sample drum-kit instruments in these files.
 - Dan: will tracks need re-processing? Analyses now carry a version; opening a song analysed by older code
   re-analyses it first (with progress), and a Re-process button redoes scan + analysis.
+- Extractor: meter bars grey out with their buttons when what they're drawn from is silenced; names under the bars
+  dropped - clicking a bar picks its channel (bar outlined, lane and card highlighted, its name shown by the meters)
+  and hovering pre-highlights bar, lane and card with the name dimmed; spin turns both ways (amount × (2·value^power − 1));
+  the tracker view fits the page width for any number of channels, showing less per column as they narrow (down to
+  marks when there's no room for text).
