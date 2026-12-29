@@ -1429,3 +1429,9 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 ## 2026-12-29
 - Dan: add a link from the Enki site to his Enkling page (https://danwills.github.io/enkling/). Added "Enkling ↗"
   to the nav (before GitHub) and to the footer links; "maintained by Dan Wills" in the footer now goes there too.
+- Extractor: curves zoomed in are drawn straight between samples (no steps). New automatic melody: a `melody`
+  source following whichever tune instrument stands out over the last second or so (loud, several pitches, not a
+  fast repeating figure; bass/pads when a song has no tune roles), held phrase by phrase; kit channels melody,
+  melodyHit, melodyPitch (2nd Reality: mostly its lead, 24; 1-16 switches a minute across songs). One-graph mode:
+  hover lights the nearest curve and names it, legend click or shift-click ticks curves, "show only the ✓ ticked"
+  narrows the graph (and meters) to them.
