@@ -1425,3 +1425,7 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - The hover description is locked to one line (cut off with … and shown whole in a tooltip), so nothing below moves.
 - One-graph mode: the selected channel is no longer drawn solid; every curve gets the same light fill and outline
   (muted/greyed ones dimmer still).
+
+## 2026-12-29
+- Dan: add a link from the Enki site to his Enkling page (https://danwills.github.io/enkling/). Added "Enkling ↗"
+  to the nav (before GitHub) and to the footer links; "maintained by Dan Wills" in the footer now goes there too.
