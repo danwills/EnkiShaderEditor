@@ -1435,3 +1435,6 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   melodyHit, melodyPitch (2nd Reality: mostly its lead, 24; 1-16 switches a minute across songs). One-graph mode:
   hover lights the nearest curve and names it, legend click or shift-click ticks curves, "show only the ✓ ticked"
   narrows the graph (and meters) to them.
+
+## 2026-12-30
+- One-graph mode: curves no longer light up as the mouse passes over them; only hovering a name in the legend does.
