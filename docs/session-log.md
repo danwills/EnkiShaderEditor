@@ -1438,3 +1438,10 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 
 ## 2026-12-30
 - One-graph mode: curves no longer light up as the mouse passes over them; only hovering a name in the legend does.
+- Dan: clicking a bar should pick its channel and highlight it in the graph. Done: a bar click lights that curve in
+  one-graph mode (white legend name) until clicked again; hovering a bar lights it too. Only bar picks light up, so
+  the graph isn't always showing one solid curve.
+- Dan: a Cancel button on the loading screen. Stops loads, opens and re-processes, and goes back to the song that was
+  open. The server kills modscan/analyze.py when the page drops the job; re-processing now runs in a work folder
+  and swaps in at the end, so a cancel (or failure) leaves the song untouched. Tested cancelling a full re-scan of
+  claytons (files unchanged) and a song load (back to SATELL).
