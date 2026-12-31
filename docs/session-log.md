@@ -1445,3 +1445,9 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
   open. The server kills modscan/analyze.py when the page drops the job; re-processing now runs in a work folder
   and swaps in at the end, so a cancel (or failure) leaves the song untouched. Tested cancelling a full re-scan of
   claytons (files unchanged) and a song load (back to SATELL).
+
+## 2026-12-31
+
+- Dan: "gotta reboot - wrap up for now please". Wrapped up: session log and memory updated. The channel server
+  (:8770) won't survive the reboot; start it again with `python3 serve.py` in ~/dev/shaderEditor/channels.
+  Still to come: Dan's Fleur v8 notes, plain-audio support, more character channels, Enki export, melody tuning.
