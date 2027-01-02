@@ -1451,3 +1451,18 @@ Then, unattended overnight on `audio-and-shows` (all untested on a device - see
 - Dan: "gotta reboot - wrap up for now please". Wrapped up: session log and memory updated. The channel server
   (:8770) won't survive the reboot; start it again with `python3 serve.py` in ~/dev/shaderEditor/channels.
   Still to come: Dan's Fleur v8 notes, plain-audio support, more character channels, Enki export, melody tuning.
+
+## 2027-01-02
+
+- Dan: on with the channel extractor's TODOs, and use it on the phone, served from metalucia, with a mobile UI.
+  Phone layout (narrow or touch screens): tabs along the bottom (Graph, Tracker, Mixer, Channels, Cube), the play bar
+  and meters stay at the top with S/M and the description for the picked channel, rarer buttons behind ⋯; one finger
+  scrubs, a tap picks a lane, two fingers pinch-zoom. Over plain http there's no AudioWorklet, so the player falls back
+  to a ScriptProcessor. Served at http://10.1.1.61:8770/. The channels folder now has its own local git (no remote).
+- Dan: "omit/hide all the 'nothing in this track' channels". The lanes view leaves them out.
+- Plain audio (TODO): audioscan.py splits any audio file into kick/snare/hat/bass/tune parts by sound, finds their
+  hits and tones and tracks the beat (Gold Dust ~178 BPM); audioplay.py plays it with parts mutable. Open track… lists
+  audio files, and "Upload a file…" sends one from the device (the phone).
+- Dan: a fullscreen view on the phone for going through the channels and checking the sync: prev/next, the channel
+  scrolling past zoomed in, a flat-colour intensity lamp, other meters, a small cube. Built as ⛶ Sync (level bar and
+  value, beats/bars and the mix's loudness behind, S/M, zoom 1-30 s, arrow keys on desktop).
